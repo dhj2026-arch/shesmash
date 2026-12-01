@@ -1,0 +1,263 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { formatChf, tournament } from "@/lib/config";
+import { getMessages, interpolate, type Locale } from "@/lib/i18n";
+import { computeAmount, lineItems } from "@/lib/pricing";
+
+type Props = {
+  lang: Locale;
+  remaining: number;
+  stripeEnabled: boolean;
+  cancelled?: boolean;
+};
+
+type FormState = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  ageGroup: string;
+  singles: boolean;
+  doubles: boolean;
+  doublesPartner: string;
+  aperitif: boolean;
+  club: string;
+};
+
+const empty: FormState = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  ageGroup: "",
+  singles: false,
+  doubles: false,
+  doublesPartner: "",
+  aperitif: false,
+  club: "",
+};
+
+export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Props) {
+  const t = getMessages(lang);
+  const r = t.register;
+  const [form, setForm] = useState(empty);
+  const [error, setError] = useState<string | null>(cancelled ? r.cancelled : null);
+  const [loading, setLoading] = useState(false);
+  const closed = remaining <= 0;
+
+  const amount = useMemo(
+    () => computeAmount(form),
+    [form.singles, form.doubles, form.aperitif],
+  );
+  const items = useMemo(
+    () => lineItems(form, lang),
+    [form.singles, form.doubles, form.aperitif, lang],
+  );
+
+  function update<K extends keyof FormState>(key: K, value: FormState[K]) {
+    setForm((f) => ({ ...f, [key]: value }));
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          locale: lang,
+        }),
+      });
+      const data = (await res.json()) as { error?: string; url?: string };
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || t.errors.registerFailed);
+      }
+      window.location.href = data.url;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : r.genericError);
+      setLoading(false);
+    }
+  }
+
+  if (closed) {
+    return (
+      <div className="rounded-3xl bg-blush p-8 text-wine">
+        <h2 className="display text-4xl">{r.fullTitle}</h2>
+        <p className="mt-3 text-muted">
+          {interpolate(r.fullBody, { n: tournament.capacity })}{" "}
+          <a className="underline" href={`mailto:${tournament.organizer.emails[0]}`}>
+            {tournament.organizer.emails[0]}
+          </a>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="space-y-5">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label={r.firstName}>
+            <input
+              required
+              value={form.firstName}
+              onChange={(e) => update("firstName", e.target.value)}
+              autoComplete="given-name"
+            />
+          </Field>
+          <Field label={r.lastName}>
+            <input
+              required
+              value={form.lastName}
+              onChange={(e) => update("lastName", e.target.value)}
+              autoComplete="family-name"
+            />
+          </Field>
+        </div>
+        <Field label={r.email}>
+          <input
+            required
+            type="email"
+            value={form.email}
+            onChange={(e) => update("email", e.target.value)}
+            autoComplete="email"
+          />
+        </Field>
+        <Field label={r.phone}>
+          <input
+            required
+            type="tel"
+            placeholder="+41 79 000 00 00"
+            value={form.phone}
+            onChange={(e) => update("phone", e.target.value)}
+            autoComplete="tel"
+          />
+        </Field>
+        <Field label={r.age}>
+          <select
+            required
+            value={form.ageGroup}
+            onChange={(e) => update("ageGroup", e.target.value)}
+          >
+            <option value="">{r.agePlaceholder}</option>
+            {tournament.ageGroupIds.map((id) => (
+              <option key={id} value={id}>
+                {r.ageGroups[id].label} — {r.ageGroups[id].hint}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label={r.club}>
+          <input
+            value={form.club}
+            onChange={(e) => update("club", e.target.value)}
+            placeholder="Badminton Lausanne Association"
+          />
+        </Field>
+
+        <fieldset className="rounded-3xl border border-wine/10 bg-white p-5">
+          <legend className="section-kicker px-1">{r.events}</legend>
+          <p className="mb-4 text-sm text-muted">{r.eventsHelp}</p>
+          <label className="flex cursor-pointer items-start gap-3 py-2">
+            <input
+              type="checkbox"
+              checked={form.singles}
+              onChange={(e) => update("singles", e.target.checked)}
+              className="mt-1"
+            />
+            <span>
+              <strong className="text-wine">{t.schedule.singles}</strong>
+              <span className="text-muted"> — {formatChf(tournament.prices.singles)}</span>
+            </span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-3 py-2">
+            <input
+              type="checkbox"
+              checked={form.doubles}
+              onChange={(e) => update("doubles", e.target.checked)}
+              className="mt-1"
+            />
+            <span>
+              <strong className="text-wine">{t.schedule.doubles}</strong>
+              <span className="text-muted"> — {formatChf(tournament.prices.doubles)}</span>
+            </span>
+          </label>
+          {form.doubles ? (
+            <div className="pt-2">
+              <Field label={r.partner}>
+                <input
+                  value={form.doublesPartner}
+                  onChange={(e) => update("doublesPartner", e.target.value)}
+                  placeholder={r.partnerPlaceholder}
+                />
+              </Field>
+            </div>
+          ) : null}
+        </fieldset>
+
+        <label className="flex cursor-pointer items-start gap-3 rounded-3xl border border-wine/10 bg-white p-5">
+          <input
+            type="checkbox"
+            checked={form.aperitif}
+            onChange={(e) => update("aperitif", e.target.checked)}
+            className="mt-1"
+          />
+          <span>
+            <strong className="text-wine">{r.aperitifLabel}</strong>
+            <span className="text-muted"> — {formatChf(tournament.prices.aperitif)}</span>
+            <p className="mt-1 text-sm text-muted">{r.aperitifHelp}</p>
+          </span>
+        </label>
+      </div>
+
+      <aside className="h-fit rounded-3xl bg-wine p-6 text-pink lg:sticky lg:top-24">
+        <p className="section-kicker text-pink/70">{r.summary}</p>
+        <p className="mt-2 text-sm text-pink/80">
+          {interpolate(r.remaining, { remaining, capacity: tournament.capacity })}
+        </p>
+        <ul className="mt-6 space-y-2 text-sm">
+          {items.length === 0 ? (
+            <li className="text-pink/70">{r.pickOne}</li>
+          ) : (
+            items.map((item) => (
+              <li key={item.id} className="flex justify-between">
+                <span>{item.label}</span>
+                <span>{formatChf(item.amount)}</span>
+              </li>
+            ))
+          )}
+        </ul>
+        <p className="display mt-6 flex justify-between border-t border-pink/20 pt-4 text-3xl text-white not-italic">
+          <span>{r.total}</span>
+          <span>{formatChf(amount)}</span>
+        </p>
+        <p className="mt-4 text-xs leading-5 text-pink/75">
+          {stripeEnabled ? r.payStripe : r.payDemo}
+        </p>
+        {error ? <p className="mt-4 rounded-2xl bg-pink/15 px-3 py-2 text-sm text-white">{error}</p> : null}
+        <button
+          type="submit"
+          disabled={loading || amount <= 0}
+          className="mt-6 w-full rounded-full bg-pink py-3 text-sm font-semibold text-wine disabled:opacity-50"
+        >
+          {loading ? r.redirecting : stripeEnabled ? r.submitPay : r.submitDemo}
+        </button>
+      </aside>
+    </form>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block text-sm font-medium text-wine">
+      {label}
+      <div className="mt-1.5 [&_input]:w-full [&_input]:rounded-2xl [&_input]:border [&_input]:border-wine/15 [&_input]:bg-white [&_input]:px-4 [&_input]:py-3 [&_input]:outline-none [&_input]:focus:border-wine [&_select]:w-full [&_select]:rounded-2xl [&_select]:border [&_select]:border-wine/15 [&_select]:bg-white [&_select]:px-4 [&_select]:py-3">
+        {children}
+      </div>
+    </label>
+  );
+}

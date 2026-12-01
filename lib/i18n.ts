@@ -1,0 +1,460 @@
+export const locales = ["fr", "en"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "fr";
+
+export function isLocale(value: unknown): value is Locale {
+  return value === "fr" || value === "en";
+}
+
+export function localize(lang: Locale, path = "/") {
+  if (path.startsWith("/#")) return `/${lang}${path.slice(1)}`;
+  if (path === "/") return `/${lang}`;
+  return `/${lang}${path}`;
+}
+
+const fr = {
+  meta: {
+    title: "SheSmash · Dimanche 14 mars 2027",
+    description:
+      "SheSmash — tournoi de badminton pour les filles et les femmes, le 14 mars 2027 à la Salle Omnisports du Vieux-Moulin, Lausanne. Entraînements, matchs, podium et apéro.",
+    registerTitle: "Inscription",
+  },
+  nav: {
+    day: "La journée",
+    info: "Infos",
+    project: "Le projet",
+    partners: "Partenaires",
+    register: "S’inscrire",
+    menu: "Menu",
+    close: "Fermer",
+    orgSpace: "Espace organisation",
+  },
+  hero: {
+    ribbon: "Lausanne 2027",
+    subtitle: "Tournoi et journée d’entraînement dédiés aux filles et aux femmes",
+    when: "Quand",
+    dateLabel: "Dimanche 14 mars 2027",
+    where: "Où",
+    venueShort: "Vieux-Moulin",
+    cta: "Je m’inscris",
+    programme: "Voir le programme",
+    logoAlt: "Logo SheSmash — volant bordeaux et rose, Lausanne 2027",
+  },
+  schedule: {
+    kicker: "La journée",
+    title: "Un dimanche, plusieurs formats",
+    intro:
+      "Programme indicatif — les horaires précis des tableaux seront précisés selon les inscriptions. L’idée : s’entraîner le matin, jouer, monter sur le podium, puis trinquer.",
+    items: [
+      {
+        title: "Accueil",
+        detail: "Ouverture de la salle, retrait des dossards et café.",
+      },
+      {
+        title: "Entraînements",
+        detail:
+          "Deux heures de sessions collectives, tous niveaux — l’occasion de se mettre en jambes et de se rencontrer.",
+      },
+      {
+        title: "Tournoi",
+        detail:
+          "Simple et double. Les tableaux et catégories précises seront publiés selon les inscriptions.",
+      },
+      {
+        title: "Podium",
+        detail: "Remise des prix, Polaroids et un peu de fierté collective.",
+      },
+      {
+        title: "Apéro",
+        detail: "Le moment convivial de la journée — inscription séparée (CHF 10.–).",
+      },
+    ],
+    singles: "Simple",
+    doubles: "Double",
+    aperitif: "Apéro",
+    singlesNote: "Une place dans le tableau simple.",
+    doublesNote: "Vous pouvez indiquer une partenaire, ou on vous en trouve une.",
+    aperitifNote: "Optionnel. Ouvert aussi aux accompagnantes.",
+    footnote:
+      "Les catégories d’âge (U13, U17, adulte) sont provisoires. Simple et double peuvent se combiner. Les inscriptions ferment le {date} à {time}.",
+  },
+  venue: {
+    kicker: "Infos pratiques",
+    transport: "Transports.",
+    parking: "Parking.",
+    accessibility: "Accessibilité.",
+    capacity: "Capacité.",
+    bus: "Arrêt Casernes — bus tl 1, 3 et 20 (depuis la gare CFF, les lignes 3 et 20 sont les plus directes).",
+    parkingText:
+      "Aucune place devant la salle. Parkings du Vélodrome ou du Stade olympique, à environ 5 minutes à pied. Privilégiez les transports publics.",
+    accessibilityText: "Accès à la salle et aux gradins pour les personnes à mobilité réduite.",
+    capacityText:
+      "{n} participantes maximum. Les inscriptions ferment le jour même, à l’ouverture de la salle.",
+    maps: "Ouvrir dans Google Maps",
+    mapTitle: "Carte de la Salle Omnisports du Vieux-Moulin",
+  },
+  project: {
+    kicker: "Le projet",
+    title: "Un tournoi, et une communauté qui dure",
+    factsTitle: "Le constat",
+    facts:
+      "Au plus haut niveau, les femmes écrivent l’histoire du badminton. En Suisse, elles restent minoritaires : environ 37 % des rôles, joueuses, entraîneuses ou arbitres. À partir de la saison 2027-2028, chaque rencontre de Ligue nationale A comptera deux simples dames et deux doubles mixtes. Les clubs auront besoin de plus de joueuses — maintenant.",
+    ambitionTitle: "L’ambition",
+    ambition:
+      "SheSmash n’est qu’un premier pas. Nous voulons un lieu où les filles et les femmes se sentent à l’aise, aussi bien pour jouer que pour tisser des liens : matchs avec des joueuses de haut niveau, discussions, démonstration, Polaroids, cadeaux, apéro. À plus long terme, une association dédiée, des événements réguliers, des modèles inspirants.",
+    tagline: "Plus de filles. Plus de femmes. Plus de badminton.",
+  },
+  partners: {
+    kicker: "Partenaires",
+    title: "Devenez partenaire du tournoi",
+    intro:
+      "En soutenant SheSmash, vous vous associez à une initiative locale : la promotion du sport des femmes. Les fonds sont dédiés au développement du projet. Les dons en nature (boissons, goodies, prix, matériel) sont les bienvenus.",
+    from: "dès {price}",
+    cta: "Écrire pour un partenariat",
+    mailSubject: "Partenariat SheSmash",
+    tiers: {
+      bronze: {
+        name: "Bronze",
+        perks: [
+          "Remerciement sur nos réseaux sociaux",
+          "Mention lors des discours d’ouverture et de clôture",
+          "Logo sur les affiches et flyers",
+        ],
+      },
+      silver: {
+        name: "Argent",
+        perks: [
+          "Tous les avantages Bronze",
+          "Publication dédiée sur nos réseaux sociaux",
+          "Invitation à l’apéro du tournoi",
+          "Panneau ou banderole dans la salle",
+        ],
+      },
+      gold: {
+        name: "Or",
+        perks: [
+          "Tous les avantages Argent",
+          "Logo sur le t-shirt officiel",
+          "Logo sur le cadre du photobooth",
+          "Remise des prix en votre nom",
+        ],
+      },
+    },
+  },
+  register: {
+    ribbon: "Inscription",
+    title: "Rejoindre SheSmash",
+    intro:
+      "{date}, {start}–{end}, {venue}. Les inscriptions ferment le jour du tournoi, à l’ouverture de la salle. Paiement par carte, Apple Pay ou TWINT.",
+    closedTitle: "Inscriptions fermées",
+    closedBody: "Rendez-vous le {date} au Vieux-Moulin.",
+    fullTitle: "Complet",
+    fullBody: "Les {n} places sont prises. Écrivez-nous pour la liste d’attente :",
+    firstName: "Prénom",
+    lastName: "Nom",
+    email: "E-mail",
+    phone: "Téléphone",
+    age: "Catégorie d’âge",
+    agePlaceholder: "Choisir…",
+    club: "Club (optionnel)",
+    events: "Épreuves",
+    eventsHelp: "Vous pouvez jouer simple, double, ou les deux.",
+    partner: "Partenaire de double (si déjà connue)",
+    partnerPlaceholder: "Prénom Nom — ou laissez vide",
+    aperitifLabel: "Je m’inscris à l’apéro",
+    aperitifHelp: "16h15 – 17h00, après le podium.",
+    summary: "Votre inscription",
+    remaining: "{remaining} places restantes sur {capacity}",
+    pickOne: "Choisissez au moins une option.",
+    total: "Total",
+    payStripe: "Paiement par carte, Apple Pay ou TWINT via Stripe.",
+    payDemo:
+      "Paiement par carte, Apple Pay ou TWINT — mode démonstration (Stripe n’est pas encore configuré).",
+    submitPay: "Payer et confirmer",
+    submitDemo: "Confirmer (démo)",
+    redirecting: "Redirection…",
+    cancelled: "Paiement annulé. Vous pouvez réessayer.",
+    genericError: "Une erreur est survenue.",
+    ageGroups: {
+      u13: { label: "U13", hint: "moins de 13 ans" },
+      u17: { label: "U17", hint: "13 à 17 ans" },
+      adult: { label: "Adulte", hint: "18 ans et plus" },
+    },
+  },
+  thanks: {
+    ribbon: "C’est dans la raquette",
+    title: "Merci",
+    demo: "Inscription enregistrée en mode démonstration (paiement Stripe non configuré). Dès que TWINT et Apple Pay seront branchés, le vrai paiement prendra le relais.",
+    paid: "Votre inscription est confirmée. Un e-mail de reçu Stripe vous parviendra. Rendez-vous le 14 mars au Vieux-Moulin.",
+    pending: "Nous finalisons la confirmation du paiement. Si rien n’arrive, écrivez-nous.",
+    back: "Retour à l’accueil",
+  },
+  admin: {
+    title: "Organisation",
+    password: "Mot de passe",
+    enter: "Entrer",
+    denied: "Accès refusé.",
+    list: "Inscriptions",
+    stats: "{taken} / {capacity} places · {remaining} restantes",
+    export: "Exporter CSV",
+    cols: ["Nom", "Contact", "Catégorie", "Épreuves", "Montant", "Statut"],
+    with: "avec {name}",
+    qrTitle: "QR pour les flyers",
+    qrIntro:
+      "À coller sur les affiches : le QR d’accueil ouvre le site (FR/EN selon le téléphone). Le QR inscription va directement au formulaire.",
+    qrHome: "Accueil du site",
+    qrRegister: "Formulaire d’inscription",
+    qrLockup: "Bloc flyer bilingue (SVG)",
+    qrSvg: "Télécharger SVG",
+    qrPng: "Télécharger PNG",
+    qrPrint: "Imprimez le QR à 3–4 cm minimum, sur fond blanc, avec sa marge.",
+    qrLocalhost:
+      "Attention : ces QR pointent encore vers {url}. Pour les flyers, mettez l’adresse publique dans QR_SITE_URL puis lancez bun run qr.",
+  },
+  footer: {
+    organisation: "Organisation",
+    contact: "Contact",
+  },
+  errors: {
+    incomplete: "Formulaire incomplet.",
+    firstName: "Indiquez votre prénom.",
+    lastName: "Indiquez votre nom.",
+    email: "Adresse e-mail invalide.",
+    phone: "Numéro de téléphone invalide.",
+    age: "Choisissez une catégorie d’âge.",
+    events: "Choisissez au moins une épreuve ou l’apéro.",
+    closed: "Les inscriptions sont fermées.",
+    full: "Le tournoi est complet.",
+    payment: "Impossible de créer la session de paiement.",
+    server: "Erreur serveur.",
+    registerFailed: "Inscription impossible pour le moment.",
+  },
+} as const;
+
+const en: typeof fr = {
+  meta: {
+    title: "SheSmash · Sunday 14 March 2027",
+    description:
+      "SheSmash — a badminton tournament for girls and women, 14 March 2027 at Salle Omnisports du Vieux-Moulin, Lausanne. Training, matches, podium and apéro.",
+    registerTitle: "Register",
+  },
+  nav: {
+    day: "The day",
+    info: "Info",
+    project: "The project",
+    partners: "Partners",
+    register: "Register",
+    menu: "Menu",
+    close: "Close",
+    orgSpace: "Organiser login",
+  },
+  hero: {
+    ribbon: "Lausanne 2027",
+    subtitle: "A tournament and training day for girls and women",
+    when: "When",
+    dateLabel: "Sunday 14 March 2027",
+    where: "Where",
+    venueShort: "Vieux-Moulin",
+    cta: "Register",
+    programme: "See the programme",
+    logoAlt: "SheSmash logo — burgundy and pink shuttlecock, Lausanne 2027",
+  },
+  schedule: {
+    kicker: "The day",
+    title: "One Sunday, several formats",
+    intro:
+      "Indicative timetable — exact draws will follow once entries are in. The idea: train in the morning, compete, stand on the podium, then raise a glass.",
+    items: [
+      {
+        title: "Welcome",
+        detail: "Doors open, pick up your number, coffee.",
+      },
+      {
+        title: "Training",
+        detail: "Two hours of group sessions, all levels — warm up and meet each other.",
+      },
+      {
+        title: "Tournament",
+        detail: "Singles and doubles. Draws and categories will be published based on entries.",
+      },
+      {
+        title: "Podium",
+        detail: "Prizes, Polaroids, and a little collective pride.",
+      },
+      {
+        title: "Apéro",
+        detail: "The social close of the day — separate sign-up (CHF 10.–).",
+      },
+    ],
+    singles: "Singles",
+    doubles: "Doubles",
+    aperitif: "Apéro",
+    singlesNote: "A place in the singles draw.",
+    doublesNote: "Name a partner if you have one, or we will find you one.",
+    aperitifNote: "Optional. Open to companions as well.",
+    footnote:
+      "Age groups (U13, U17, adult) are still provisional. You can enter singles and doubles. Registration closes on {date} at {time}.",
+  },
+  venue: {
+    kicker: "Practical info",
+    transport: "Transport.",
+    parking: "Parking.",
+    accessibility: "Accessibility.",
+    capacity: "Capacity.",
+    bus: "Casernes stop — tl buses 1, 3 and 20 (from the CFF station, lines 3 and 20 are the most direct).",
+    parkingText:
+      "No parking in front of the hall. Use the Vélodrome or Olympic Stadium car parks, about a 5-minute walk. Public transport is preferred.",
+    accessibilityText: "The hall and stands are accessible to people with reduced mobility.",
+    capacityText: "{n} participants maximum. Registration closes on the day, when the hall opens.",
+    maps: "Open in Google Maps",
+    mapTitle: "Map of Salle Omnisports du Vieux-Moulin",
+  },
+  project: {
+    kicker: "The project",
+    title: "A tournament, and a community that lasts",
+    factsTitle: "The picture today",
+    facts:
+      "At the highest level, women are writing badminton history. In Switzerland they remain a minority: about 37% of roles, as players, coaches or umpires. From the 2027–2028 season, every National League A tie will include two women’s singles and two mixed doubles. Clubs will need more female players — now.",
+    ambitionTitle: "The ambition",
+    ambition:
+      "SheSmash is only a first step. We want a place where girls and women feel at ease, both to play and to build friendships: matches with high-level players, discussions, a demonstration, Polaroids, gifts, apéro. Longer term, a dedicated association, regular events, and visible role models.",
+    tagline: "More girls. More women. More badminton.",
+  },
+  partners: {
+    kicker: "Partners",
+    title: "Become a tournament partner",
+    intro:
+      "By supporting SheSmash you join a local initiative: promoting women’s sport. Funds go to developing the project. In-kind gifts (drinks, goodies, prizes, equipment) are welcome.",
+    from: "from {price}",
+    cta: "Write about a partnership",
+    mailSubject: "SheSmash partnership",
+    tiers: {
+      bronze: {
+        name: "Bronze",
+        perks: [
+          "Thanks on our social media",
+          "Mention in the opening and closing speeches",
+          "Logo on posters and flyers",
+        ],
+      },
+      silver: {
+        name: "Silver",
+        perks: [
+          "All Bronze benefits",
+          "A dedicated social-media post",
+          "Invitation to the tournament apéro",
+          "A banner or board in the hall",
+        ],
+      },
+      gold: {
+        name: "Gold",
+        perks: [
+          "All Silver benefits",
+          "Logo on the official t-shirt",
+          "Logo on the photobooth frame",
+          "Prizes presented in your name",
+        ],
+      },
+    },
+  },
+  register: {
+    ribbon: "Register",
+    title: "Join SheSmash",
+    intro:
+      "{date}, {start}–{end}, {venue}. Registration closes on tournament day, when the hall opens. Pay by card, Apple Pay or TWINT.",
+    closedTitle: "Registration closed",
+    closedBody: "See you on {date} at Vieux-Moulin.",
+    fullTitle: "Sold out",
+    fullBody: "All {n} places are taken. Email us to join the waiting list:",
+    firstName: "First name",
+    lastName: "Last name",
+    email: "Email",
+    phone: "Phone",
+    age: "Age group",
+    agePlaceholder: "Choose…",
+    club: "Club (optional)",
+    events: "Events",
+    eventsHelp: "You can play singles, doubles, or both.",
+    partner: "Doubles partner (if you already have one)",
+    partnerPlaceholder: "First and last name — or leave blank",
+    aperitifLabel: "I’ll join the apéro",
+    aperitifHelp: "16:15 – 17:00, after the podium.",
+    summary: "Your entry",
+    remaining: "{remaining} places left of {capacity}",
+    pickOne: "Choose at least one option.",
+    total: "Total",
+    payStripe: "Pay by card, Apple Pay or TWINT via Stripe.",
+    payDemo:
+      "Pay by card, Apple Pay or TWINT — demo mode (Stripe is not configured yet).",
+    submitPay: "Pay and confirm",
+    submitDemo: "Confirm (demo)",
+    redirecting: "Redirecting…",
+    cancelled: "Payment cancelled. You can try again.",
+    genericError: "Something went wrong.",
+    ageGroups: {
+      u13: { label: "U13", hint: "under 13" },
+      u17: { label: "U17", hint: "13 to 17" },
+      adult: { label: "Adult", hint: "18 and over" },
+    },
+  },
+  thanks: {
+    ribbon: "It’s in the racket",
+    title: "Thank you",
+    demo: "Your entry is saved in demo mode (Stripe is not configured). Once TWINT and Apple Pay are connected, real payment will take over.",
+    paid: "Your entry is confirmed. A Stripe receipt will arrive by email. See you on 14 March at Vieux-Moulin.",
+    pending: "We are confirming your payment. If nothing arrives, please write to us.",
+    back: "Back to the homepage",
+  },
+  admin: {
+    title: "Organisation",
+    password: "Password",
+    enter: "Enter",
+    denied: "Access denied.",
+    list: "Entries",
+    stats: "{taken} / {capacity} places · {remaining} left",
+    export: "Export CSV",
+    cols: ["Name", "Contact", "Category", "Events", "Amount", "Status"],
+    with: "with {name}",
+    qrTitle: "QR codes for flyers",
+    qrIntro:
+      "For posters: the home QR opens the site (FR/EN from the phone language). The register QR goes straight to the form.",
+    qrHome: "Site home",
+    qrRegister: "Registration form",
+    qrLockup: "Bilingual flyer block (SVG)",
+    qrSvg: "Download SVG",
+    qrPng: "Download PNG",
+    qrPrint: "Print the QR at least 3–4 cm wide, on white, and keep the quiet margin.",
+    qrLocalhost:
+      "These QR codes still point to {url}. For flyers, set QR_SITE_URL to the public address, then run bun run qr.",
+  },
+  footer: {
+    organisation: "Organisation",
+    contact: "Contact",
+  },
+  errors: {
+    incomplete: "The form is incomplete.",
+    firstName: "Please enter your first name.",
+    lastName: "Please enter your last name.",
+    email: "Invalid email address.",
+    phone: "Invalid phone number.",
+    age: "Please choose an age group.",
+    events: "Choose at least one event or the apéro.",
+    closed: "Registration is closed.",
+    full: "The tournament is full.",
+    payment: "Could not create the payment session.",
+    server: "Server error.",
+    registerFailed: "Registration is not possible right now.",
+  },
+};
+
+const dictionaries = { fr, en };
+
+export type Messages = typeof fr;
+
+export function getMessages(lang: Locale): Messages {
+  return dictionaries[lang];
+}
+
+export function interpolate(template: string, vars: Record<string, string | number>) {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ""));
+}

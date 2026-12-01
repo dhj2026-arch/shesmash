@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #5a0f2d;
+  --color-wine-deep: #3a081c;
+  --color-wine-soft: #7a1f42;
+  --color-pink: #feb3c8;
+  --color-pink-hot: #f48aa8;
+  --color-blush: #fff0f4;
+  --color-cream: #fff9fb;
+  --color-ink: #2a0a16;
+  --color-muted: #7a5362;
+  --font-display: var(--font-display-loaded), "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: var(--font-body-loaded), "Outfit", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-pink);
+  color: var(--color-wine-deep);
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.ribbon {
+  background: var(--color-pink);
+  color: var(--color-wine);
+  display: inline-block;
+  padding: 0.35rem 1.1rem 0.4rem;
+  transform: rotate(-2deg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shuttle-bg {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(254, 179, 200, 0.35), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(90, 15, 45, 0.18), transparent 32%),
+    radial-gradient(circle at 80% 90%, rgba(244, 138, 168, 0.25), transparent 26%);
+}
+
+.section-kicker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--color-wine-soft);
+}

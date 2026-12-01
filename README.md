@@ -1,0 +1,57 @@
+# SheSmash
+
+Website for the SheSmash girls’ and women’s badminton day — **Sunday 14 March 2027**, Salle Omnisports du Vieux-Moulin, Lausanne.
+
+The public site is bilingual (**French** `/fr`, **English** `/en`). Registrations: singles (CHF 10.–), doubles (CHF 8.–), optional apéro (CHF 10.–). Payments: card, Apple Pay, TWINT via Stripe.
+
+## Run locally
+
+```bash
+cp .env.example .env.local
+# set ADMIN_PASSWORD (required for /admin)
+bun install   # or npm install
+bun run dev   # or npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) (redirects to `/fr` or `/en` from the browser language).
+
+Without Stripe keys, the form still records an inscription and lands on the thank-you page (demo mode).
+
+## Flyer QR codes
+
+Print-ready files live in `public/print/` (SVG + 2048px PNG). The bilingual lockup is `flyer-lockup.svg`.
+
+```bash
+# After the site has a public URL:
+QR_SITE_URL=https://your-domain.ch bun run qr
+# or
+bun run qr -- https://your-domain.ch
+```
+
+You can also download them from `/fr/admin` or `/en/admin`. Print at least 3–4 cm wide on white, and keep the quiet margin around the code.
+
+## Stripe (card, Apple Pay, TWINT)
+
+1. Create a **Swiss** Stripe account (currency CHF).
+2. Enable **TWINT** and wallets (Apple Pay / Google Pay) in the Dashboard.
+3. Put the keys in `.env.local`:
+
+```
+STRIPE_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+NEXT_PUBLIC_SITE_URL=https://your-domain.ch
+```
+
+4. Webhook endpoint: `POST /api/webhooks/stripe` for `checkout.session.completed` and `checkout.session.expired`.
+5. For Apple Pay in production, add the domain in Stripe → Payment method domains.
+
+## Admin
+
+`/fr/admin` or `/en/admin` lists inscriptions and exports CSV. Cookie auth uses `ADMIN_PASSWORD`.
+
+Registrations are stored in `data/registrations.json` (gitignored). That is fine for local use; use a real database before going live with 400–500 players.
+
+## Config
+
+Facts (prices, venue, times) live in `lib/config.ts`. All FR/EN copy lives in `lib/i18n.ts`. Age groups are still provisional (U13 / U17 / adult).
