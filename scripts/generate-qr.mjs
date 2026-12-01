@@ -80,16 +80,18 @@ async function writePair(name, url) {
 
 const base = siteBase();
 const urls = {
-  home: base,
+  fr: `${base}/fr`,
+  en: `${base}/en`,
   "inscription-fr": `${base}/fr/inscription`,
   "inscription-en": `${base}/en/inscription`,
 };
 
 await mkdir(outDir, { recursive: true });
-const homeSvg = await writePair("qr-home", urls.home);
+const frSvg = await writePair("qr-fr", urls.fr);
+await writePair("qr-en", urls.en);
 await writePair("qr-inscription-fr", urls["inscription-fr"]);
 await writePair("qr-inscription-en", urls["inscription-en"]);
-await writeFile(join(outDir, "flyer-lockup.svg"), lockupSvg(homeSvg, urls.home));
+await writeFile(join(outDir, "flyer-lockup.svg"), lockupSvg(frSvg, urls.fr));
 await writeFile(
   join(outDir, "urls.txt"),
   Object.entries(urls)

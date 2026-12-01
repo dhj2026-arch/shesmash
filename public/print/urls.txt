@@ -1,3 +1,4 @@
-home	http://localhost:3000
-inscription-fr	http://localhost:3000/fr/inscription
-inscription-en	http://localhost:3000/en/inscription
+fr	https://shesmash.vercel.app/fr
+en	https://shesmash.vercel.app/en
+inscription-fr	https://shesmash.vercel.app/fr/inscription
+inscription-en	https://shesmash.vercel.app/en/inscription

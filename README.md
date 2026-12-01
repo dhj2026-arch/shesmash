@@ -19,7 +19,7 @@ Without Stripe keys, the form still records an inscription and lands on the than
 
 ## Flyer QR codes
 
-Print-ready files live in `public/print/` (SVG + 2048px PNG). The bilingual lockup is `flyer-lockup.svg`.
+Print-ready files live in `public/print/` (SVG + 2048px PNG). Use `qr-fr` for French flyers and `qr-en` for English flyers. The bilingual lockup is `flyer-lockup.svg`.
 
 ```bash
 # After the site has a public URL:
