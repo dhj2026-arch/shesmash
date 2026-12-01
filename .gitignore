@@ -12,8 +12,9 @@
 .env
 .env*.local
 
-# local npm mirror (do not use on Vercel)
+# local npm mirror and bun lock (do not use on Vercel)
 .npmrc
+bun.lock
 
 # registrations (may contain personal data)
 /data/registrations.json
