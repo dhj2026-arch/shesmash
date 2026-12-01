@@ -229,7 +229,7 @@ const fr = {
     server: "Erreur serveur.",
     registerFailed: "Inscription impossible pour le moment.",
   },
-} as const;
+};
 
 const en: typeof fr = {
   meta: {
