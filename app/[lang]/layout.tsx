@@ -18,13 +18,13 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const t = getMessages(lang);
   return {
-    title: { default: t.meta.title, template: `%s · SheSmash` },
+    title: { absolute: t.meta.title, template: `%s · HerSmash` },
     description: t.meta.description,
     alternates: {
       languages: { fr: "/fr", en: "/en" },
     },
     openGraph: {
-      title: "SheSmash Lausanne 2027",
+      title: "HerSmash Lausanne 2027",
       description: t.project.tagline,
       locale: lang === "en" ? "en_GB" : "fr_CH",
       type: "website",

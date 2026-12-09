@@ -1,6 +1,6 @@
-# SheSmash
+# HerSmash
 
-Website for the SheSmash girls’ and women’s badminton day — **Sunday 14 March 2027**, Salle Omnisports du Vieux-Moulin, Lausanne.
+Website for the HerSmash girls’ and women’s badminton day — **Sunday 14 March 2027**, Salle Omnisports du Vieux-Moulin, Lausanne.
 
 The public site is bilingual (**French** `/fr`, **English** `/en`). Registrations: singles (CHF 10.–), doubles (CHF 8.–), optional apéro (CHF 10.–). Payments: card, Apple Pay, TWINT via Stripe.
 

@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   }
 
   const res = NextResponse.json({ ok: true });
-  res.cookies.set("shesmash_admin", expected, {
+  res.cookies.set("hersmash_admin", expected, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",

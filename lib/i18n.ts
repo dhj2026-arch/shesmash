@@ -14,9 +14,9 @@ export function localize(lang: Locale, path = "/") {
 
 const fr = {
   meta: {
-    title: "SheSmash · Dimanche 14 mars 2027",
+    title: "HerSmash · Dimanche 14 mars 2027",
     description:
-      "SheSmash — tournoi de badminton pour les filles et les femmes, le 14 mars 2027 à la Salle Omnisports du Vieux-Moulin, Lausanne. Entraînements, matchs, podium et apéro.",
+      "HerSmash — tournoi de badminton pour les filles et les femmes, le 14 mars 2027 à la Salle Omnisports du Vieux-Moulin, Lausanne. Entraînements, matchs, podium et apéro.",
     registerTitle: "Inscription",
   },
   nav: {
@@ -38,7 +38,7 @@ const fr = {
     venueShort: "Vieux-Moulin",
     cta: "Je m’inscris",
     programme: "Voir le programme",
-    logoAlt: "Logo SheSmash — volant bordeaux et rose, Lausanne 2027",
+    logoAlt: "Logo HerSmash — badge rond avec volant rose et bordeaux, Women’s Badminton Community, Lausanne 2027",
   },
   schedule: {
     kicker: "La journée",
@@ -101,17 +101,17 @@ const fr = {
       "Au plus haut niveau, les femmes écrivent l’histoire du badminton. En Suisse, elles restent minoritaires : environ 37 % des rôles, joueuses, entraîneuses ou arbitres. À partir de la saison 2027-2028, chaque rencontre de Ligue nationale A comptera deux simples dames et deux doubles mixtes. Les clubs auront besoin de plus de joueuses — maintenant.",
     ambitionTitle: "L’ambition",
     ambition:
-      "SheSmash n’est qu’un premier pas. Nous voulons un lieu où les filles et les femmes se sentent à l’aise, aussi bien pour jouer que pour tisser des liens : matchs avec des joueuses de haut niveau, discussions, démonstration, Polaroids, cadeaux, apéro. À plus long terme, une association dédiée, des événements réguliers, des modèles inspirants.",
+      "HerSmash n’est qu’un premier pas. Nous voulons un lieu où les filles et les femmes se sentent à l’aise, aussi bien pour jouer que pour tisser des liens : matchs avec des joueuses de haut niveau, discussions, démonstration, Polaroids, cadeaux, apéro. À plus long terme, une association dédiée, des événements réguliers, des modèles inspirants.",
     tagline: "Plus de filles. Plus de femmes. Plus de badminton.",
   },
   partners: {
     kicker: "Partenaires",
     title: "Devenez partenaire du tournoi",
     intro:
-      "En soutenant SheSmash, vous vous associez à une initiative locale : la promotion du sport des femmes. Les fonds sont dédiés au développement du projet. Les dons en nature (boissons, goodies, prix, matériel) sont les bienvenus.",
+      "En soutenant HerSmash, vous vous associez à une initiative locale : la promotion du sport des femmes. Les fonds sont dédiés au développement du projet. Les dons en nature (boissons, goodies, prix, matériel) sont les bienvenus.",
     from: "dès {price}",
     cta: "Écrire pour un partenariat",
-    mailSubject: "Partenariat SheSmash",
+    mailSubject: "Partenariat HerSmash",
     tiers: {
       bronze: {
         name: "Bronze",
@@ -143,7 +143,7 @@ const fr = {
   },
   register: {
     ribbon: "Inscription",
-    title: "Rejoindre SheSmash",
+    title: "Rejoindre HerSmash",
     intro:
       "{date}, {start}–{end}, {venue}. Les inscriptions ferment le jour du tournoi, à l’ouverture de la salle. Paiement par carte, Apple Pay ou TWINT.",
     closedTitle: "Inscriptions fermées",
@@ -233,9 +233,9 @@ const fr = {
 
 const en: typeof fr = {
   meta: {
-    title: "SheSmash · Sunday 14 March 2027",
+    title: "HerSmash · Sunday 14 March 2027",
     description:
-      "SheSmash — a badminton tournament for girls and women, 14 March 2027 at Salle Omnisports du Vieux-Moulin, Lausanne. Training, matches, podium and apéro.",
+      "HerSmash — a badminton tournament for girls and women, 14 March 2027 at Salle Omnisports du Vieux-Moulin, Lausanne. Training, matches, podium and apéro.",
     registerTitle: "Register",
   },
   nav: {
@@ -257,7 +257,7 @@ const en: typeof fr = {
     venueShort: "Vieux-Moulin",
     cta: "Register",
     programme: "See the programme",
-    logoAlt: "SheSmash logo — burgundy and pink shuttlecock, Lausanne 2027",
+    logoAlt: "HerSmash logo — round badge with a pink and burgundy shuttlecock, Women’s Badminton Community, Lausanne 2027",
   },
   schedule: {
     kicker: "The day",
@@ -317,17 +317,17 @@ const en: typeof fr = {
       "At the highest level, women are writing badminton history. In Switzerland they remain a minority: about 37% of roles, as players, coaches or umpires. From the 2027–2028 season, every National League A tie will include two women’s singles and two mixed doubles. Clubs will need more female players — now.",
     ambitionTitle: "The ambition",
     ambition:
-      "SheSmash is only a first step. We want a place where girls and women feel at ease, both to play and to build friendships: matches with high-level players, discussions, a demonstration, Polaroids, gifts, apéro. Longer term, a dedicated association, regular events, and visible role models.",
+      "HerSmash is only a first step. We want a place where girls and women feel at ease, both to play and to build friendships: matches with high-level players, discussions, a demonstration, Polaroids, gifts, apéro. Longer term, a dedicated association, regular events, and visible role models.",
     tagline: "More girls. More women. More badminton.",
   },
   partners: {
     kicker: "Partners",
     title: "Become a tournament partner",
     intro:
-      "By supporting SheSmash you join a local initiative: promoting women’s sport. Funds go to developing the project. In-kind gifts (drinks, goodies, prizes, equipment) are welcome.",
+      "By supporting HerSmash you join a local initiative: promoting women’s sport. Funds go to developing the project. In-kind gifts (drinks, goodies, prizes, equipment) are welcome.",
     from: "from {price}",
     cta: "Write about a partnership",
-    mailSubject: "SheSmash partnership",
+    mailSubject: "HerSmash partnership",
     tiers: {
       bronze: {
         name: "Bronze",
@@ -359,7 +359,7 @@ const en: typeof fr = {
   },
   register: {
     ribbon: "Register",
-    title: "Join SheSmash",
+    title: "Join HerSmash",
     intro:
       "{date}, {start}–{end}, {venue}. Registration closes on tournament day, when the hall opens. Pay by card, Apple Pay or TWINT.",
     closedTitle: "Registration closed",

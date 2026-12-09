@@ -20,13 +20,13 @@ const body = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "SheSmash",
-    template: "%s · SheSmash",
+    default: "HerSmash",
+    template: "%s · HerSmash",
   },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const headerLocale = (await headers()).get("x-shesmash-locale");
+  const headerLocale = (await headers()).get("x-hersmash-locale");
   const lang = isLocale(headerLocale) ? headerLocale : defaultLocale;
   return (
     <html lang={lang} suppressHydrationWarning>

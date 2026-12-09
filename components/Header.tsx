@@ -22,14 +22,15 @@ export function Header({ lang }: { lang: Locale }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href={home} className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <Image
-            src="/brand/mark-sm.png"
-            alt="SheSmash"
-            width={72}
-            height={78}
-            className="h-14 w-auto object-contain"
+            src="/brand/logo.svg"
+            alt="HerSmash"
+            width={56}
+            height={56}
+            className="h-14 w-14"
+            unoptimized
             priority
           />
-          <span className="display text-2xl text-wine not-italic sm:text-3xl">SheSmash</span>
+          <span className="display text-2xl text-wine not-italic sm:text-3xl">HerSmash</span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm font-medium text-wine md:flex">

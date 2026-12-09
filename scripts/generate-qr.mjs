@@ -51,7 +51,7 @@ function lockupSvg(qrSvg, url) {
   <rect width="${canvasW}" height="${canvasH}" fill="${CREAM}"/>
   <rect x="40" y="40" width="${canvasW - 80}" height="${canvasH - 80}" fill="${LIGHT}" rx="36"/>
   <rect x="40" y="40" width="${canvasW - 80}" height="18" fill="${PINK}"/>
-  <text x="500" y="130" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-size="64" font-style="italic" fill="${DARK}" letter-spacing="4">SHESMASH</text>
+  <text x="500" y="130" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-size="64" font-style="italic" fill="${DARK}" letter-spacing="4">HERSMASH</text>
   <text x="500" y="172" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="${DARK}" letter-spacing="6">LAUSANNE 2027</text>
   <g transform="translate(${qrX} ${qrY}) scale(${scale})">${inner}</g>
   <text x="500" y="1008" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="${DARK}">Scannez pour vous inscrire</text>

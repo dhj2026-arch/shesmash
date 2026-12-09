@@ -11,7 +11,7 @@ export function Hero({ lang }: { lang: Locale }) {
         <div>
           <p className="ribbon">{t.ribbon}</p>
           <h1 className="display mt-6 text-[4.4rem] leading-[0.82] text-wine sm:text-[6.5rem] lg:text-[7.4rem]">
-            She
+            <span className="text-pink-hot">Her</span>
             <br />
             Smash
           </h1>
@@ -45,14 +45,15 @@ export function Hero({ lang }: { lang: Locale }) {
             </Link>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[22rem] overflow-hidden sm:max-w-md">
+        <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-md">
           <div className="absolute inset-8 rounded-full bg-pink/50 blur-3xl" />
           <Image
-            src="/brand/logo.png"
+            src="/brand/logo.svg"
             alt={t.logoAlt}
             width={640}
-            height={680}
-            className="relative mx-auto h-auto w-full object-contain"
+            height={640}
+            className="relative mx-auto h-auto w-full drop-shadow-[0_24px_40px_rgba(90,15,45,0.18)]"
+            unoptimized
             priority
           />
         </div>

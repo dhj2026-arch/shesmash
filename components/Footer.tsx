@@ -9,7 +9,7 @@ export function Footer({ lang }: { lang: Locale }) {
     <footer className="bg-wine-deep text-pink">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="display text-4xl text-white not-italic">SheSmash</p>
+          <p className="display text-4xl text-white not-italic">HerSmash</p>
           <p className="mt-2 max-w-xs text-sm text-pink/80">{t.project.tagline}</p>
         </div>
         <div className="text-sm leading-7 text-pink/90">

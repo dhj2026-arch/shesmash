@@ -1,5 +1,5 @@
 export const tournament = {
-  name: "SheSmash",
+  name: "HerSmash",
   year: 2027,
   dateISO: "2027-03-14",
   start: "08h00",

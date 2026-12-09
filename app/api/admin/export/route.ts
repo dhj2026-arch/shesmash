@@ -4,7 +4,7 @@ import { listRegistrations, toCsv } from "@/lib/registrations";
 
 export async function GET() {
   const jar = await cookies();
-  if (jar.get("shesmash_admin")?.value !== process.env.ADMIN_PASSWORD) {
+  if (jar.get("hersmash_admin")?.value !== process.env.ADMIN_PASSWORD) {
     return NextResponse.json({ error: "Non autorisé." }, { status: 401 });
   }
   const rows = await listRegistrations();
@@ -12,7 +12,7 @@ export async function GET() {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": "attachment; filename=shesmash-inscriptions.csv",
+      "Content-Disposition": "attachment; filename=hersmash-inscriptions.csv",
     },
   });
 }

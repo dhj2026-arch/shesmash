@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import { defaultLocale, isLocale } from "./lib/i18n";
 
 function detectLocale(request: NextRequest) {
-  const cookie = request.cookies.get("shesmash_lang")?.value;
+  const cookie = request.cookies.get("hersmash_lang")?.value;
   if (isLocale(cookie)) return cookie;
   const header = request.headers.get("accept-language")?.toLowerCase() ?? "";
   return header.startsWith("en") ? "en" : defaultLocale;
@@ -23,11 +23,11 @@ export function middleware(request: NextRequest) {
   const first = pathname.split("/")[1];
   if (isLocale(first)) {
     const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-shesmash-locale", first);
+    requestHeaders.set("x-hersmash-locale", first);
     const response = NextResponse.next({
       request: { headers: requestHeaders },
     });
-    response.cookies.set("shesmash_lang", first, {
+    response.cookies.set("hersmash_lang", first, {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
     });

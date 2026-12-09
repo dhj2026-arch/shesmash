@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     return new NextResponse(png, {
       headers: {
         "Content-Type": "image/png",
-        "Content-Disposition": `attachment; filename="shesmash-${target}-${lang}.png"`,
+        "Content-Disposition": `attachment; filename="hersmash-${target}-${lang}.png"`,
         "Cache-Control": "no-store",
       },
     });
@@ -44,7 +44,7 @@ export async function GET(request: Request) {
   return new NextResponse(svg, {
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
-      "Content-Disposition": `attachment; filename="shesmash-${target}-${lang}.svg"`,
+      "Content-Disposition": `attachment; filename="hersmash-${target}-${lang}.svg"`,
       "Cache-Control": "no-store",
     },
   });
