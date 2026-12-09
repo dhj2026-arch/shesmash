@@ -1,4 +1,4 @@
-fr	https://shesmash.vercel.app/fr
-en	https://shesmash.vercel.app/en
-inscription-fr	https://shesmash.vercel.app/fr/inscription
-inscription-en	https://shesmash.vercel.app/en/inscription
+fr	https://hersmash.vercel.app/fr
+en	https://hersmash.vercel.app/en
+inscription-fr	https://hersmash.vercel.app/fr/inscription
+inscription-en	https://hersmash.vercel.app/en/inscription
