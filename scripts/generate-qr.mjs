@@ -37,7 +37,20 @@ function extractQrGraphic(svg) {
   return { viewBox, inner, size: Math.max(w || 37, h || 37) };
 }
 
-function lockupSvg(qrSvg, url) {
+const lockupCopy = {
+  fr: {
+    headline: "Scannez pour vous inscrire",
+    sub: "Scan to register",
+    date: "14.03.2027 · Vieux-Moulin",
+  },
+  en: {
+    headline: "Scan to register",
+    sub: "Badminton day for girls and women",
+    date: "Sunday 14 March 2027 · Vieux-Moulin, Lausanne",
+  },
+};
+
+function lockupSvg(qrSvg, url, copy) {
   const { inner, size } = extractQrGraphic(qrSvg);
   const canvasW = 1000;
   const canvasH = 1380;
@@ -54,9 +67,9 @@ function lockupSvg(qrSvg, url) {
   <text x="500" y="130" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-size="64" font-style="italic" fill="${DARK}" letter-spacing="4">HERSMASH</text>
   <text x="500" y="172" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="${DARK}" letter-spacing="6">LAUSANNE 2027</text>
   <g transform="translate(${qrX} ${qrY}) scale(${scale})">${inner}</g>
-  <text x="500" y="1008" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="${DARK}">Scannez pour vous inscrire</text>
-  <text x="500" y="1048" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="${DARK}">Scan to register</text>
-  <text x="500" y="1108" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="${DARK}">14.03.2027 · Vieux-Moulin</text>
+  <text x="500" y="1008" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="${DARK}">${escapeXml(copy.headline)}</text>
+  <text x="500" y="1048" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="${DARK}">${escapeXml(copy.sub)}</text>
+  <text x="500" y="1108" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="${DARK}">${escapeXml(copy.date)}</text>
   <text x="500" y="1288" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="${DARK}">${escapeXml(url)}</text>
 </svg>
 `;
@@ -88,10 +101,11 @@ const urls = {
 
 await mkdir(outDir, { recursive: true });
 const frSvg = await writePair("qr-fr", urls.fr);
-await writePair("qr-en", urls.en);
+const enSvg = await writePair("qr-en", urls.en);
 await writePair("qr-inscription-fr", urls["inscription-fr"]);
 await writePair("qr-inscription-en", urls["inscription-en"]);
-await writeFile(join(outDir, "flyer-lockup.svg"), lockupSvg(frSvg, urls.fr));
+await writeFile(join(outDir, "flyer-lockup.svg"), lockupSvg(frSvg, urls.fr, lockupCopy.fr));
+await writeFile(join(outDir, "flyer-lockup-en.svg"), lockupSvg(enSvg, urls.en, lockupCopy.en));
 await writeFile(
   join(outDir, "urls.txt"),
   Object.entries(urls)

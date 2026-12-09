@@ -22,6 +22,7 @@ export function AdminClient({
 }) {
   const t = getMessages(lang);
   const a = t.admin;
+  const lockup = lang === "en" ? "/print/flyer-lockup-en" : "/print/flyer-lockup";
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -106,14 +107,14 @@ export function AdminClient({
           />
           <article className="rounded-2xl bg-blush p-4">
             <p className="section-kicker">{a.qrLockup}</p>
-            <a href="/print/flyer-lockup.svg" className="mt-4 block">
-              <img src="/print/flyer-lockup.svg" alt="" className="w-full rounded-xl bg-white" />
+            <a href={`${lockup}.svg`} className="mt-4 block">
+              <img src={`${lockup}.svg`} alt="" className="w-full rounded-xl bg-white" />
             </a>
             <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium text-wine">
-              <a href="/print/flyer-lockup.svg" download className="underline underline-offset-4">
+              <a href={`${lockup}.svg`} download className="underline underline-offset-4">
                 {a.qrSvg}
               </a>
-              <a href="/print/flyer-lockup.png" download className="underline underline-offset-4">
+              <a href={`${lockup}.png`} download className="underline underline-offset-4">
                 {a.qrPng}
               </a>
             </div>
