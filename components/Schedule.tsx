@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { formatChf, tournament } from "@/lib/config";
-import { getMessages, interpolate, type Locale } from "@/lib/i18n";
+import { getMessages, interpolate, localize, type Locale } from "@/lib/i18n";
 
 export function Schedule({ lang }: { lang: Locale }) {
   const t = getMessages(lang);
@@ -36,6 +37,12 @@ export function Schedule({ lang }: { lang: Locale }) {
         <p className="mt-6 text-sm text-muted">
           {interpolate(s.footnote, { date: t.hero.dateLabel, time: tournament.start })}
         </p>
+        <Link
+          href={localize(lang, "/regles")}
+          className="mt-6 inline-flex rounded-full bg-pink px-5 py-2.5 font-semibold text-wine transition hover:bg-pink-hot"
+        >
+          {s.rulesLink}
+        </Link>
       </div>
     </section>
   );

@@ -24,6 +24,7 @@ const fr = {
     info: "Infos",
     project: "Le projet",
     partners: "Partenaires",
+    rules: "Règles",
     register: "S’inscrire",
     menu: "Menu",
     close: "Fermer",
@@ -77,6 +78,7 @@ const fr = {
     aperitifNote: "Optionnel. Ouvert aussi aux accompagnantes.",
     footnote:
       "Les catégories d’âge (U13, U17, adulte) sont provisoires. Simple et double peuvent se combiner. Les inscriptions ferment le {date} à {time}.",
+    rulesLink: "Nouvelle au badminton ? Les règles en 2 minutes →",
   },
   venue: {
     kicker: "Infos pratiques",
@@ -243,6 +245,7 @@ const en: typeof fr = {
     info: "Info",
     project: "The project",
     partners: "Partners",
+    rules: "Rules",
     register: "Register",
     menu: "Menu",
     close: "Close",
@@ -294,6 +297,7 @@ const en: typeof fr = {
     aperitifNote: "Optional. Open to companions as well.",
     footnote:
       "Age groups (U13, U17, adult) are still provisional. You can enter singles and doubles. Registration closes on {date} at {time}.",
+    rulesLink: "New to badminton? The rules in 2 minutes →",
   },
   venue: {
     kicker: "Practical info",

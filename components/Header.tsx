@@ -15,6 +15,7 @@ export function Header({ lang }: { lang: Locale }) {
     { href: localize(lang, "/#infos"), label: t.info },
     { href: localize(lang, "/#projet"), label: t.project },
     { href: localize(lang, "/#partenaires"), label: t.partners },
+    { href: localize(lang, "/regles"), label: t.rules },
   ];
 
   return (
@@ -33,7 +34,7 @@ export function Header({ lang }: { lang: Locale }) {
           <span className="display text-2xl text-wine not-italic sm:text-3xl">HerSmash</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-wine md:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-wine lg:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-wine-soft">
               {l.label}
@@ -48,7 +49,7 @@ export function Header({ lang }: { lang: Locale }) {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher lang={lang} />
           <button
             type="button"
@@ -62,7 +63,7 @@ export function Header({ lang }: { lang: Locale }) {
       </div>
 
       {open ? (
-        <div className="border-t border-wine/10 bg-cream px-4 py-4 md:hidden">
+        <div className="border-t border-wine/10 bg-cream px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-3 text-wine">
             {links.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
