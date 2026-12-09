@@ -15,9 +15,9 @@ export function Schedule({ lang }: { lang: Locale }) {
           {s.items.map((item, i) => (
             <li
               key={item.title}
-              className="grid gap-2 border-t border-wine/10 py-6 md:grid-cols-[240px_1fr] md:items-baseline"
+              className="grid gap-2 border-t border-wine/10 py-6 md:grid-cols-[240px_1fr] md:items-baseline md:gap-x-8"
             >
-              <p className="display text-2xl text-wine-soft not-italic md:whitespace-nowrap">
+              <p translate="no" className="display text-2xl text-wine-soft not-italic">
                 {String(i + 1).padStart(2, "0")} · {tournament.scheduleTimes[i]}
               </p>
               <div>

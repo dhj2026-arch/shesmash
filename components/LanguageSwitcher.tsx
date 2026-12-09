@@ -9,7 +9,7 @@ export function LanguageSwitcher({ lang }: { lang: Locale }) {
   const rest = pathname.replace(/^\/(fr|en)(?=\/|$)/, "") || "/";
 
   return (
-    <div className="flex items-center gap-1 rounded-full border border-wine/15 px-1.5 py-1 text-xs font-semibold tracking-wide">
+    <div translate="no" className="flex items-center gap-1 rounded-full border border-wine/15 px-1.5 py-1 text-xs font-semibold tracking-wide">
       {locales.map((l) => {
         const href = rest === "/" ? `/${l}` : `/${l}${rest}`;
         const active = l === lang;
