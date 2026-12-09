@@ -50,7 +50,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.ch
 
 `/fr/admin` or `/en/admin` lists inscriptions and exports CSV. Cookie auth uses `ADMIN_PASSWORD`.
 
-Registrations are stored in `data/registrations.json` (gitignored). That is fine for local use; use a real database before going live with 400–500 players.
+Registrations are stored in Postgres when `DATABASE_URL` (or `POSTGRES_URL`) is set. On Vercel, add a Neon database from the project's Storage tab; the table is created on first use. Without a database URL, local development falls back to `data/registrations.json` (gitignored).
 
 ## Config
 
