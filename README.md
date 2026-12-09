@@ -30,6 +30,20 @@ bun run qr -- https://your-domain.ch
 
 You can also download them from `/fr/admin` or `/en/admin`. Print at least 3–4 cm wide on white, and keep the quiet margin around the code.
 
+## Rules video
+
+The narrated rules videos (`public/video/hersmash-rules-{fr,en}.mp4`) are built with Remotion in `video/` (macOS, needs network for the voices). Edit the narration in `video/src/script.ts`, then:
+
+```bash
+cd video
+bun install
+npm run voice        # regenerates the voice clips and timings
+npm run sfx          # sound effects and music loop
+npm run studio       # preview
+npm run render:fr && npm run render:en
+npm run poster:fr && npm run poster:en
+```
+
 ## Stripe (card, Apple Pay, TWINT)
 
 1. Create a **Swiss** Stripe account (currency CHF).

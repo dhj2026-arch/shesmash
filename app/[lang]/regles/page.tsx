@@ -48,6 +48,31 @@ export default async function RulesPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
+      <section className="bg-wine">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 className="display text-4xl text-pink sm:text-5xl">{r.video.title}</h2>
+            <p className="mt-3 text-cream/80">{r.video.text}</p>
+            <a
+              href={`/video/hersmash-rules-${lang}.mp4`}
+              download
+              className="mt-5 inline-flex rounded-full bg-pink px-5 py-2.5 text-sm font-semibold text-wine transition hover:bg-pink-hot"
+            >
+              {r.video.download}
+            </a>
+          </div>
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={`/video/hersmash-rules-${lang}.jpg`}
+            className="aspect-video w-full rounded-3xl bg-wine-deep shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]"
+          >
+            <source src={`/video/hersmash-rules-${lang}.mp4`} type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
       <div className="bg-white">
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-16 sm:px-6">
           {steps.map((step, i) => (

@@ -24,3 +24,9 @@ npm-debug.log*
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# video project (Remotion): dependencies and build output
+/video/node_modules
+/video/out
+/video/public/voice
+/video/public/sfx

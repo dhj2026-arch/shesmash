@@ -1,0 +1,27 @@
+{
+  "name": "hersmash-rules-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/voice.ts",
+    "sfx": "node scripts/sfx.ts",
+    "studio": "remotion studio src/index.ts",
+    "render:fr": "remotion render src/index.ts rules-fr ../public/video/hersmash-rules-fr.mp4 --crf 26",
+    "render:en": "remotion render src/index.ts rules-en ../public/video/hersmash-rules-en.mp4 --crf 26",
+    "poster:fr": "remotion still src/index.ts rules-fr ../public/video/hersmash-rules-fr.jpg --frame 150 --image-format jpeg --jpeg-quality 82",
+    "poster:en": "remotion still src/index.ts rules-en ../public/video/hersmash-rules-en.jpg --frame 150 --image-format jpeg --jpeg-quality 82",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "msedge-tts": "^2.1.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "typescript": "^5.8.3"
+  }
+}

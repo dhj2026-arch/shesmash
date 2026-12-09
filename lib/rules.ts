@@ -10,6 +10,11 @@ const fr = {
     "Jamais joué en match ? Pas de panique. Voici l’essentiel pour être prête le jour J, expliqué par Plume, notre volant mascotte.",
   hello: "Salut, moi c’est Plume ! On y va ?",
   step: "Étape",
+  video: {
+    title: "La vidéo",
+    text: "Pas envie de lire ? Plume vous explique tout en 2 minutes et demie, avec le son.",
+    download: "Télécharger la vidéo (MP4)",
+  },
   goal: {
     title: "Le but du jeu",
     points: [
@@ -173,6 +178,11 @@ const en: typeof fr = {
     "Never played a match? No panic. Here is everything you need for the big day, explained by Plume, our shuttlecock mascot.",
   hello: "Hi, I’m Plume! Ready?",
   step: "Step",
+  video: {
+    title: "The video",
+    text: "Rather watch than read? Plume explains it all in 3 minutes, with sound.",
+    download: "Download the video (MP4)",
+  },
   goal: {
     title: "The aim of the game",
     points: [
