@@ -126,7 +126,7 @@ export function GoalScene({ label }: { label: string }) {
 }
 
 function isWin(a: number, b: number) {
-  return a === 30 || (a >= 21 && a - b >= 2);
+  return a === 21 || (a >= 15 && a - b >= 2);
 }
 
 export function ScoreScene({ copy }: { copy: RulesCopy["score"] }) {
@@ -222,7 +222,7 @@ export function MatchScene({ copy }: { copy: RulesCopy["match"] }) {
         ))}
       </svg>
       <div className="flex flex-wrap justify-center gap-2 text-sm font-semibold text-wine" translate="no">
-        <span className="rounded-full bg-cream px-3 py-1">⏱ 11 · 60 s</span>
+        <span className="rounded-full bg-cream px-3 py-1">⏱ 8 · 60 s</span>
         <span className="rounded-full bg-cream px-3 py-1">⏱ 2 min</span>
         <span className="rounded-full bg-cream px-3 py-1">⇄ {copy.swap}</span>
       </div>

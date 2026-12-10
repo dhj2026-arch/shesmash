@@ -266,17 +266,17 @@ export function ScoreScene({ scene, labels }: SceneProps) {
   const pop = usePop();
   const [l0, l1, l2, l3, l4] = scene.lines;
   const events: { f: number; a: number; b: number; win?: boolean }[] = [
-    { f: 0, a: 17, b: 17 },
-    { f: at(l0, 0.2), a: 18, b: 17 },
-    { f: at(l0, 0.45), a: 18, b: 18 },
-    { f: at(l0, 0.7), a: 19, b: 18 },
-    { f: at(l1, 0.05), a: 20, b: 18 },
-    { f: at(l2, 0.05), a: 20, b: 19 },
-    { f: at(l2, 0.35), a: 20, b: 20 },
-    { f: at(l3, 0.02), a: 21, b: 20 },
-    { f: at(l3, 0.55), a: 22, b: 20, win: true },
-    { f: at(l4, 0.02), a: 29, b: 29 },
-    { f: at(l4, 0.6), a: 30, b: 29, win: true },
+    { f: 0, a: 11, b: 11 },
+    { f: at(l0, 0.2), a: 12, b: 11 },
+    { f: at(l0, 0.45), a: 12, b: 12 },
+    { f: at(l0, 0.7), a: 13, b: 12 },
+    { f: at(l1, 0.05), a: 14, b: 12 },
+    { f: at(l2, 0.05), a: 14, b: 13 },
+    { f: at(l2, 0.35), a: 14, b: 14 },
+    { f: at(l3, 0.02), a: 15, b: 14 },
+    { f: at(l3, 0.55), a: 16, b: 14, win: true },
+    { f: at(l4, 0.02), a: 20, b: 20 },
+    { f: at(l4, 0.75), a: 21, b: 20, win: true },
   ];
   let i = 0;
   events.forEach((e, j) => {
@@ -410,7 +410,7 @@ export function MatchScene({ scene, labels }: SceneProps) {
         {idx <= 0 && frame >= at(l0, 0.35) && <Chip scale={pop(at(l0, 0.35)) * 1.3}>🏆 {labels.bestOf}</Chip>}
         {idx === 1 && (
           <>
-            <Chip tone="pink" scale={pop(l1.from) * 1.2}>11 pts</Chip>
+            <Chip tone="pink" scale={pop(l1.from) * 1.2}>8 pts</Chip>
             <div style={{ transform: `scale(${pop(l1.from + 6) * 0.85})` }}>
               <Stopwatch progress={countdown(l1, 60).p} label={`${countdown(l1, 60).left} s`} />
             </div>

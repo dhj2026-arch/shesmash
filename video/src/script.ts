@@ -37,10 +37,10 @@ const fr: Scene[] = [
     title: "Chaque échange = 1 point",
     lines: [
       { text: "Chaque échange gagné rapporte un point, peu importe qui sert." },
-      { text: "La première à 21 points gagne le set.", say: "La première à vingt-et-un points gagne le set." },
-      { text: "Mais attention : à 20 partout, il faut 2 points d’écart.", say: "Mais attention : à vingt partout, il faut deux points d’écart." },
-      { text: "21 à 20 ? Pas encore. 22 à 20 ? Gagné !", say: "Vingt-et-un à vingt ? Pas encore. Vingt-deux à vingt ? Gagné !" },
-      { text: "Et à 29 partout, c’est le 30e point qui décide !", say: "Et à vingt-neuf partout, c’est le trentième point qui décide !" },
+      { text: "Nouvelle règle depuis 2027 : la première à 15 points gagne le set !", say: "Nouvelle règle depuis deux mille vingt-sept : la première à quinze points gagne le set !" },
+      { text: "Mais attention : à 14 partout, il faut 2 points d’écart.", say: "Mais attention : à quatorze partout, il faut deux points d’écart." },
+      { text: "15 à 14 ? Pas encore. 16 à 14 ? Gagné !", say: "Quinze à quatorze ? Pas encore. Seize à quatorze ? Gagné !" },
+      { text: "Et à 20 partout, le point suivant décide : 21, c’est le maximum !", say: "Et à vingt partout, le point suivant décide : vingt-et-un, c’est le maximum !" },
     ],
   },
   {
@@ -48,9 +48,9 @@ const fr: Scene[] = [
     title: "Sets, pauses et changements de côté",
     lines: [
       { text: "Un match se joue en deux sets gagnants. Trois sets au maximum." },
-      { text: "À 11 points, pause de 60 secondes : le temps de boire une gorgée !", say: "À onze points, pause de soixante secondes : le temps de boire une gorgée !" },
+      { text: "À 8 points, pause de 60 secondes : le temps de boire une gorgée !", say: "À huit points, pause de soixante secondes : le temps de boire une gorgée !" },
       { text: "Entre deux sets, on souffle 2 minutes.", say: "Entre deux sets, on souffle deux minutes." },
-      { text: "Et on change de côté après chaque set, et à 11 points dans le 3e.", say: "Et on change de côté après chaque set, et à onze points dans le troisième." },
+      { text: "Et on change de côté après chaque set, et à 8 points dans le 3e.", say: "Et on change de côté après chaque set, et à huit points dans le troisième." },
     ],
   },
   {
@@ -120,10 +120,10 @@ const en: Scene[] = [
     title: "Every rally = 1 point",
     lines: [
       { text: "Every rally you win scores a point, whoever is serving." },
-      { text: "The first to 21 points wins the game.", say: "The first to twenty-one points wins the game." },
-      { text: "But watch out: at 20 all, you need a 2-point lead.", say: "But watch out: at twenty all, you need a two-point lead." },
-      { text: "21–20? Not yet. 22–20? You win!", say: "Twenty-one, twenty? Not yet. Twenty-two, twenty? You win!" },
-      { text: "And at 29 all, the 30th point decides it!", say: "And at twenty-nine all, the thirtieth point decides it!" },
+      { text: "New rule since 2027: the first to 15 points wins the game!", say: "New rule since twenty twenty-seven: the first to fifteen points wins the game!" },
+      { text: "But watch out: at 14 all, you need a 2-point lead.", say: "But watch out: at fourteen all, you need a two-point lead." },
+      { text: "15–14? Not yet. 16–14? You win!", say: "Fifteen, fourteen? Not yet. Sixteen, fourteen? You win!" },
+      { text: "And at 20 all, the next point decides it: 21 is the maximum!", say: "And at twenty all, the next point decides it: twenty-one is the maximum!" },
     ],
   },
   {
@@ -131,9 +131,9 @@ const en: Scene[] = [
     title: "Games, breaks and changing ends",
     lines: [
       { text: "A match is the best of three games. Win two and you win the match." },
-      { text: "At 11 points, there’s a 60-second break: time for a sip of water!", say: "At eleven points, there’s a sixty-second break: time for a sip of water!" },
+      { text: "When the leader reaches 8 points, there’s a 60-second break: time for a sip of water!", say: "When the leader reaches eight points, there’s a sixty-second break: time for a sip of water!" },
       { text: "Between games, you get 2 minutes to catch your breath.", say: "Between games, you get two minutes to catch your breath." },
-      { text: "And you change ends after each game, and at 11 points in the third.", say: "And you change ends after each game, and at eleven points in the third." },
+      { text: "And you change ends after each game, and at 8 points in the third.", say: "And you change ends after each game, and at eight points in the third." },
     ],
   },
   {
@@ -211,7 +211,7 @@ export const labels = {
     url: "hersmash.vercel.app",
     step: "Étape",
     feet: "Pieds au sol",
-    target: "21 points = set !",
+    target: "15 points = set · nouveau 2027",
     lead: "2 points d’écart",
     bestOf: "2 sets gagnants",
     fault: "FAUTE",
@@ -249,7 +249,7 @@ export const labels = {
     url: "hersmash.vercel.app",
     step: "Step",
     feet: "Feet on the floor",
-    target: "21 points = game!",
+    target: "15 points = game · new in 2027",
     lead: "2-point lead",
     bestOf: "Best of 3 games",
     fault: "FAULT",
