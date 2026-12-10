@@ -28,11 +28,11 @@ const fr = {
     title: "Chaque échange = 1 point",
     points: [
       "Chaque échange gagné rapporte un point, peu importe qui servait.",
-      "La première à 15 points remporte le set (nouvelle règle BWF depuis janvier 2027, avant c’était 21).",
+      "La première à 15 points remporte le set.",
       "À 14–14, il faut 2 points d’écart pour gagner.",
       "À 20–20, le point suivant décide : 21 points, c’est le maximum.",
     ],
-    bubble: "15, c’est le nouveau chiffre magique !",
+    bubble: "15, c’est le chiffre magique… presque toujours.",
     you: "Vous",
     them: "Adversaire",
     steps: [
@@ -197,11 +197,11 @@ const en: typeof fr = {
     title: "Every rally = 1 point",
     points: [
       "Every rally you win scores a point, whoever was serving.",
-      "The first to 15 points wins the game (new BWF rule since January 2027; it used to be 21).",
+      "The first to 15 points wins the game.",
       "At 14–14, you need a 2-point lead to win.",
       "At 20–20, the next point decides it: 21 points is the maximum.",
     ],
-    bubble: "15 is the new magic number!",
+    bubble: "15 is the magic number… almost always.",
     you: "You",
     them: "Opponent",
     steps: [
