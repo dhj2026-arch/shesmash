@@ -144,10 +144,9 @@ export function AdminClient({
                   <br />
                   {row.phone}
                 </td>
-                <td className="px-4 py-3 uppercase">{row.ageGroup}</td>
+                <td className="px-4 py-3">{row.level ? t.register.levels[row.level].label : "—"}</td>
                 <td className="px-4 py-3">
                   {[
-                    row.singles && t.schedule.singles,
                     row.doubles && t.schedule.doubles,
                     row.aperitif && t.schedule.aperitif,
                   ]

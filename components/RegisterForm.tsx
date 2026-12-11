@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { formatChf, tournament } from "@/lib/config";
+import { formatChf, tournament, type LevelId } from "@/lib/config";
 import { getMessages, interpolate, type Locale } from "@/lib/i18n";
 import { computeAmount, lineItems } from "@/lib/pricing";
 
@@ -17,8 +17,7 @@ type FormState = {
   lastName: string;
   email: string;
   phone: string;
-  ageGroup: string;
-  singles: boolean;
+  level: LevelId | "";
   doubles: boolean;
   doublesPartner: string;
   aperitif: boolean;
@@ -30,9 +29,8 @@ const empty: FormState = {
   lastName: "",
   email: "",
   phone: "",
-  ageGroup: "",
-  singles: false,
-  doubles: false,
+  level: "",
+  doubles: true,
   doublesPartner: "",
   aperitif: false,
   club: "",
@@ -48,11 +46,11 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
 
   const amount = useMemo(
     () => computeAmount(form),
-    [form.singles, form.doubles, form.aperitif],
+    [form.doubles, form.aperitif],
   );
   const items = useMemo(
     () => lineItems(form, lang),
-    [form.singles, form.doubles, form.aperitif, lang],
+    [form.doubles, form.aperitif, lang],
   );
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -137,20 +135,6 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
             autoComplete="tel"
           />
         </Field>
-        <Field label={r.age}>
-          <select
-            required
-            value={form.ageGroup}
-            onChange={(e) => update("ageGroup", e.target.value)}
-          >
-            <option value="">{r.agePlaceholder}</option>
-            {tournament.ageGroupIds.map((id) => (
-              <option key={id} value={id}>
-                {r.ageGroups[id].label} — {r.ageGroups[id].hint}
-              </option>
-            ))}
-          </select>
-        </Field>
         <Field label={r.club}>
           <input
             value={form.club}
@@ -165,29 +149,47 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           <label className="flex cursor-pointer items-start gap-3 py-2">
             <input
               type="checkbox"
-              checked={form.singles}
-              onChange={(e) => update("singles", e.target.checked)}
-              className="mt-1"
-            />
-            <span>
-              <strong className="text-wine">{t.schedule.singles}</strong>
-              <span className="text-muted"> — {formatChf(tournament.prices.singles)}</span>
-            </span>
-          </label>
-          <label className="flex cursor-pointer items-start gap-3 py-2">
-            <input
-              type="checkbox"
               checked={form.doubles}
               onChange={(e) => update("doubles", e.target.checked)}
               className="mt-1"
             />
             <span>
-              <strong className="text-wine">{t.schedule.doubles}</strong>
+              <strong className="text-wine">{r.doublesLabel}</strong>
               <span className="text-muted"> — {formatChf(tournament.prices.doubles)}</span>
             </span>
           </label>
           {form.doubles ? (
-            <div className="pt-2">
+            <div className="space-y-4 pt-3">
+              <div role="radiogroup" aria-label={r.level}>
+                <p className="text-sm font-medium text-wine">{r.level}</p>
+                <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
+                  {tournament.levelIds.map((id) => (
+                    <label
+                      key={id}
+                      className={`cursor-pointer rounded-2xl border p-3 transition-colors ${
+                        form.level === id
+                          ? "border-wine bg-blush"
+                          : "border-wine/15 bg-white hover:border-wine/40"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="level"
+                          required
+                          value={id}
+                          checked={form.level === id}
+                          onChange={() => update("level", id)}
+                        />
+                        <strong className="text-wine">{r.levels[id].label}</strong>
+                      </span>
+                      <span className="mt-1 block text-xs leading-5 text-muted">
+                        {r.levels[id].hint}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
               <Field label={r.partner}>
                 <input
                   value={form.doublesPartner}
@@ -195,6 +197,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
                   placeholder={r.partnerPlaceholder}
                 />
               </Field>
+              <p className="text-xs text-muted">{r.levelHelp}</p>
             </div>
           ) : null}
         </fieldset>

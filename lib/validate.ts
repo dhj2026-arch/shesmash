@@ -1,9 +1,9 @@
-import { tournament, type AgeGroupId } from "./config";
+import { tournament, type LevelId } from "./config";
 import { getMessages, isLocale, type Locale } from "./i18n";
 import type { RegistrationInput } from "./types";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const AGE_IDS = new Set<string>(tournament.ageGroupIds);
+const LEVEL_IDS = new Set<string>(tournament.levelIds);
 
 export function localeFromBody(body: unknown): Locale {
   if (body && typeof body === "object" && isLocale((body as { locale?: unknown }).locale)) {
@@ -25,19 +25,18 @@ export function validateRegistration(
   const lastName = String(b.lastName ?? "").trim();
   const email = String(b.email ?? "").trim().toLowerCase();
   const phone = String(b.phone ?? "").trim();
-  const ageGroup = String(b.ageGroup ?? "") as AgeGroupId;
-  const singles = Boolean(b.singles);
   const doubles = Boolean(b.doubles);
   const aperitif = Boolean(b.aperitif);
-  const doublesPartner = String(b.doublesPartner ?? "").trim();
+  const level = doubles ? (String(b.level ?? "") as LevelId) : "";
+  const doublesPartner = doubles ? String(b.doublesPartner ?? "").trim() : "";
   const club = String(b.club ?? "").trim();
 
   if (firstName.length < 2) return { ok: false, error: errors.firstName };
   if (lastName.length < 2) return { ok: false, error: errors.lastName };
   if (!EMAIL.test(email)) return { ok: false, error: errors.email };
   if (phone.replace(/\s/g, "").length < 8) return { ok: false, error: errors.phone };
-  if (!AGE_IDS.has(ageGroup)) return { ok: false, error: errors.age };
-  if (!singles && !doubles && !aperitif) return { ok: false, error: errors.events };
+  if (!doubles && !aperitif) return { ok: false, error: errors.events };
+  if (doubles && !LEVEL_IDS.has(level)) return { ok: false, error: errors.level };
 
   return {
     ok: true,
@@ -46,8 +45,7 @@ export function validateRegistration(
       lastName,
       email,
       phone,
-      ageGroup,
-      singles,
+      level,
       doubles,
       doublesPartner,
       aperitif,

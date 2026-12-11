@@ -26,12 +26,11 @@ export const tournament = {
     instagram: "https://www.instagram.com/badmintonlausanne",
   },
   prices: {
-    singles: 10,
     doubles: 8,
     aperitif: 10,
     currency: "CHF" as const,
   },
-  ageGroupIds: ["u13", "u17", "adult"] as const,
+  levelIds: ["beginner", "intermediate", "advanced"] as const,
   scheduleTimes: ["08h00", "08h15 – 10h15", "10h30 – 15h30", "15h45", "16h15 – 17h00"] as const,
   partnerTiers: [
     { id: "bronze", from: 250 },
@@ -40,7 +39,7 @@ export const tournament = {
   ] as const,
 } as const;
 
-export type AgeGroupId = (typeof tournament.ageGroupIds)[number];
+export type LevelId = (typeof tournament.levelIds)[number];
 export type PartnerTierId = (typeof tournament.partnerTiers)[number]["id"];
 
 export function formatChf(amount: number) {

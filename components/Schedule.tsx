@@ -29,8 +29,7 @@ export function Schedule({ lang }: { lang: Locale }) {
           ))}
         </ol>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <PriceCard title={s.singles} price={formatChf(tournament.prices.singles)} note={s.singlesNote} />
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
           <PriceCard title={s.doubles} price={formatChf(tournament.prices.doubles)} note={s.doublesNote} />
           <PriceCard title={s.aperitif} price={formatChf(tournament.prices.aperitif)} note={s.aperitifNote} />
         </div>

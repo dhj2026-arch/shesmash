@@ -1,4 +1,4 @@
-import type { AgeGroupId } from "./config";
+import type { LevelId } from "./config";
 
 export type RegistrationStatus = "pending" | "paid" | "cancelled" | "demo";
 
@@ -10,8 +10,8 @@ export type Registration = {
   lastName: string;
   email: string;
   phone: string;
-  ageGroup: AgeGroupId;
-  singles: boolean;
+  // Empty for apéro-only registrations.
+  level: LevelId | "";
   doubles: boolean;
   doublesPartner: string;
   aperitif: boolean;
@@ -26,8 +26,7 @@ export type RegistrationInput = {
   lastName: string;
   email: string;
   phone: string;
-  ageGroup: AgeGroupId;
-  singles: boolean;
+  level: LevelId | "";
   doubles: boolean;
   doublesPartner?: string;
   aperitif: boolean;

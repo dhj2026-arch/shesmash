@@ -39,7 +39,8 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
 async function readRows(): Promise<Registration[]> {
   try {
     const parsed = JSON.parse(await readFile(DATA_PATH, "utf8")) as { registrations?: unknown };
-    return Array.isArray(parsed.registrations) ? (parsed.registrations as Registration[]) : [];
+    if (!Array.isArray(parsed.registrations)) return [];
+    return (parsed.registrations as Registration[]).map((r) => ({ ...r, level: r.level ?? "" }));
   } catch {
     return [];
   }
@@ -102,8 +103,7 @@ function fromRow(r: Record<string, unknown>): Registration {
     lastName: String(r.last_name),
     email: String(r.email),
     phone: String(r.phone),
-    ageGroup: r.age_group as Registration["ageGroup"],
-    singles: Boolean(r.singles),
+    level: String(r.level ?? "") as Registration["level"],
     doubles: Boolean(r.doubles),
     doublesPartner: String(r.doubles_partner ?? ""),
     aperitif: Boolean(r.aperitif),
@@ -116,8 +116,9 @@ function fromRow(r: Record<string, unknown>): Registration {
 
 export function postgresStore(sql: Sql): Store {
   let ready: Promise<unknown> | null = null;
-  const init = () =>
-    (ready ??= sql`
+  // age_group and singles are kept (nullable) so rows from the earlier format still load.
+  const migrate = async () => {
+    await sql`
       create table if not exists registrations (
         id text primary key,
         created_at timestamptz not null default now(),
@@ -126,8 +127,9 @@ export function postgresStore(sql: Sql): Store {
         last_name text not null,
         email text not null,
         phone text not null,
-        age_group text not null,
-        singles boolean not null,
+        age_group text,
+        singles boolean not null default false,
+        level text not null default '',
         doubles boolean not null,
         doubles_partner text not null default '',
         aperitif boolean not null,
@@ -136,7 +138,13 @@ export function postgresStore(sql: Sql): Store {
         stripe_session_id text,
         paid_at timestamptz
       )
-    `.catch((err) => {
+    `;
+    await sql`alter table registrations add column if not exists level text not null default ''`;
+    await sql`alter table registrations alter column age_group drop not null`;
+    await sql`alter table registrations alter column singles set default false`;
+  };
+  const init = () =>
+    (ready ??= migrate().catch((err) => {
       ready = null;
       throw err;
     }));
@@ -159,12 +167,12 @@ export function postgresStore(sql: Sql): Store {
       await init();
       const rows = await sql`
         insert into registrations (
-          id, created_at, status, first_name, last_name, email, phone, age_group,
-          singles, doubles, doubles_partner, aperitif, club, amount_chf
+          id, created_at, status, first_name, last_name, email, phone, level,
+          doubles, doubles_partner, aperitif, club, amount_chf
         )
         select
           ${r.id}, ${r.createdAt}::timestamptz, ${r.status}, ${r.firstName}, ${r.lastName},
-          ${r.email}, ${r.phone}, ${r.ageGroup}, ${r.singles}, ${r.doubles}, ${r.doublesPartner},
+          ${r.email}, ${r.phone}, ${r.level}, ${r.doubles}, ${r.doublesPartner},
           ${r.aperitif}, ${r.club}, ${r.amountChf}
         where (
           select count(*) from registrations
@@ -226,8 +234,7 @@ export async function createRegistration(
     lastName: input.lastName,
     email: input.email,
     phone: input.phone,
-    ageGroup: input.ageGroup,
-    singles: input.singles,
+    level: input.level,
     doubles: input.doubles,
     doublesPartner: input.doublesPartner ?? "",
     aperitif: input.aperitif,
@@ -261,8 +268,7 @@ export function toCsv(rows: Registration[]) {
     "lastName",
     "email",
     "phone",
-    "ageGroup",
-    "singles",
+    "level",
     "doubles",
     "doublesPartner",
     "aperitif",
