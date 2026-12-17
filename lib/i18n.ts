@@ -146,6 +146,9 @@ const fr = {
     title: "Rejoindre HerSmash",
     intro:
       "{date}, {start}–{end}, {venue}. Les inscriptions ferment le jour du tournoi, à l’ouverture de la salle. Paiement par carte, Apple Pay ou TWINT.",
+    insuranceTitle: "Assurance",
+    insurance:
+      "L’assurance est à la charge des participantes. L’inscription ne couvre pas l’assurance.",
     closedTitle: "Inscriptions fermées",
     closedBody: "Rendez-vous le {date} au Vieux-Moulin.",
     fullTitle: "Complet",
@@ -172,6 +175,9 @@ const fr = {
     partnerPlaceholder: "Prénom Nom — ou laissez vide",
     aperitifLabel: "Je m’inscris à l’apéro",
     aperitifHelp: "16h15 – 17h00, après le podium.",
+    photoConsentLabel: "J’accepte d’être photographiée",
+    photoConsentHelp:
+      "Les photos du tournoi pourront être utilisées sur les réseaux sociaux de HerSmash.",
     summary: "Votre inscription",
     remaining: "{remaining} places restantes sur {capacity}",
     pickOne: "Choisissez au moins une option.",
@@ -201,7 +207,9 @@ const fr = {
     list: "Inscriptions",
     stats: "{taken} / {capacity} places · {remaining} restantes",
     export: "Exporter CSV",
-    cols: ["Nom", "Contact", "Niveau", "Épreuves", "Montant", "Statut"],
+    cols: ["Nom", "Contact", "Niveau", "Épreuves", "Photos", "Montant", "Statut"],
+    photoYes: "Oui",
+    photoNo: "Non",
     with: "avec {name}",
     qrTitle: "QR pour les flyers",
     qrIntro:
@@ -367,6 +375,9 @@ const en: typeof fr = {
     title: "Join HerSmash",
     intro:
       "{date}, {start}–{end}, {venue}. Registration closes on tournament day, when the hall opens. Pay by card, Apple Pay or TWINT.",
+    insuranceTitle: "Insurance",
+    insurance:
+      "Insurance is the responsibility of the participants. Registration does not cover insurance.",
     closedTitle: "Registration closed",
     closedBody: "See you on {date} at Vieux-Moulin.",
     fullTitle: "Sold out",
@@ -390,6 +401,8 @@ const en: typeof fr = {
     partnerPlaceholder: "First and last name — or leave blank",
     aperitifLabel: "I’ll join the apéro",
     aperitifHelp: "16:15 – 17:00, after the podium.",
+    photoConsentLabel: "I agree to be photographed",
+    photoConsentHelp: "Photos from the tournament may be used on HerSmash social media.",
     summary: "Your entry",
     remaining: "{remaining} places left of {capacity}",
     pickOne: "Choose at least one option.",
@@ -419,7 +432,9 @@ const en: typeof fr = {
     list: "Entries",
     stats: "{taken} / {capacity} places · {remaining} left",
     export: "Export CSV",
-    cols: ["Name", "Contact", "Level", "Events", "Amount", "Status"],
+    cols: ["Name", "Contact", "Level", "Events", "Photos", "Amount", "Status"],
+    photoYes: "Yes",
+    photoNo: "No",
     with: "with {name}",
     qrTitle: "QR codes for flyers",
     qrIntro:

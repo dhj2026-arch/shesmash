@@ -27,6 +27,7 @@ export function validateRegistration(
   const phone = String(b.phone ?? "").trim();
   const doubles = Boolean(b.doubles);
   const aperitif = Boolean(b.aperitif);
+  const photoConsent = Boolean(b.photoConsent);
   const level = doubles ? (String(b.level ?? "") as LevelId) : "";
   const doublesPartner = doubles ? String(b.doublesPartner ?? "").trim() : "";
   const club = String(b.club ?? "").trim();
@@ -49,6 +50,7 @@ export function validateRegistration(
       doubles,
       doublesPartner,
       aperitif,
+      photoConsent,
       club,
     },
   };

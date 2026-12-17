@@ -40,7 +40,11 @@ async function readRows(): Promise<Registration[]> {
   try {
     const parsed = JSON.parse(await readFile(DATA_PATH, "utf8")) as { registrations?: unknown };
     if (!Array.isArray(parsed.registrations)) return [];
-    return (parsed.registrations as Registration[]).map((r) => ({ ...r, level: r.level ?? "" }));
+    return (parsed.registrations as Registration[]).map((r) => ({
+      ...r,
+      level: r.level ?? "",
+      photoConsent: Boolean(r.photoConsent),
+    }));
   } catch {
     return [];
   }
@@ -107,6 +111,7 @@ function fromRow(r: Record<string, unknown>): Registration {
     doubles: Boolean(r.doubles),
     doublesPartner: String(r.doubles_partner ?? ""),
     aperitif: Boolean(r.aperitif),
+    photoConsent: Boolean(r.photo_consent),
     club: String(r.club ?? ""),
     amountChf: Number(r.amount_chf),
     stripeSessionId: r.stripe_session_id ? String(r.stripe_session_id) : undefined,
@@ -133,6 +138,7 @@ export function postgresStore(sql: Sql): Store {
         doubles boolean not null,
         doubles_partner text not null default '',
         aperitif boolean not null,
+        photo_consent boolean not null default false,
         club text not null default '',
         amount_chf integer not null,
         stripe_session_id text,
@@ -140,6 +146,7 @@ export function postgresStore(sql: Sql): Store {
       )
     `;
     await sql`alter table registrations add column if not exists level text not null default ''`;
+    await sql`alter table registrations add column if not exists photo_consent boolean not null default false`;
     await sql`alter table registrations alter column age_group drop not null`;
     await sql`alter table registrations alter column singles set default false`;
   };
@@ -168,12 +175,12 @@ export function postgresStore(sql: Sql): Store {
       const rows = await sql`
         insert into registrations (
           id, created_at, status, first_name, last_name, email, phone, level,
-          doubles, doubles_partner, aperitif, club, amount_chf
+          doubles, doubles_partner, aperitif, photo_consent, club, amount_chf
         )
         select
           ${r.id}, ${r.createdAt}::timestamptz, ${r.status}, ${r.firstName}, ${r.lastName},
           ${r.email}, ${r.phone}, ${r.level}, ${r.doubles}, ${r.doublesPartner},
-          ${r.aperitif}, ${r.club}, ${r.amountChf}
+          ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf}
         where (
           select count(*) from registrations
           where status in ('paid', 'demo')
@@ -238,6 +245,7 @@ export async function createRegistration(
     doubles: input.doubles,
     doublesPartner: input.doublesPartner ?? "",
     aperitif: input.aperitif,
+    photoConsent: input.photoConsent,
     club: input.club ?? "",
     amountChf: computeAmount(input),
   };
@@ -272,6 +280,7 @@ export function toCsv(rows: Registration[]) {
     "doubles",
     "doublesPartner",
     "aperitif",
+    "photoConsent",
     "club",
     "amountChf",
   ];

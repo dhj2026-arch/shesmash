@@ -15,6 +15,7 @@ export type Registration = {
   doubles: boolean;
   doublesPartner: string;
   aperitif: boolean;
+  photoConsent: boolean;
   club: string;
   amountChf: number;
   stripeSessionId?: string;
@@ -30,5 +31,6 @@ export type RegistrationInput = {
   doubles: boolean;
   doublesPartner?: string;
   aperitif: boolean;
+  photoConsent: boolean;
   club?: string;
 };

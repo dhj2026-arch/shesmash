@@ -44,6 +44,13 @@ export default async function InscriptionPage({
           venue: tournament.venue.name,
         })}
       </p>
+      <aside
+        role="note"
+        className="mt-6 max-w-2xl rounded-3xl border border-wine/15 bg-blush px-5 py-4 text-wine"
+      >
+        <p className="section-kicker">{t.register.insuranceTitle}</p>
+        <p className="mt-2 text-sm leading-6">{t.register.insurance}</p>
+      </aside>
 
       <div className="mt-10">
         {!open ? (

@@ -21,6 +21,7 @@ type FormState = {
   doubles: boolean;
   doublesPartner: string;
   aperitif: boolean;
+  photoConsent: boolean;
   club: string;
 };
 
@@ -33,13 +34,30 @@ const empty: FormState = {
   doubles: true,
   doublesPartner: "",
   aperitif: false,
+  photoConsent: false,
   club: "",
 };
+
+function normalizeForm(form: Partial<FormState> = {}): FormState {
+  return {
+    firstName: form.firstName ?? "",
+    lastName: form.lastName ?? "",
+    email: form.email ?? "",
+    phone: form.phone ?? "",
+    level: form.level ?? "",
+    doubles: form.doubles ?? true,
+    doublesPartner: form.doublesPartner ?? "",
+    aperitif: form.aperitif ?? false,
+    photoConsent: form.photoConsent ?? false,
+    club: form.club ?? "",
+  };
+}
 
 export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Props) {
   const t = getMessages(lang);
   const r = t.register;
-  const [form, setForm] = useState(empty);
+  const [draft, setDraft] = useState<FormState>(empty);
+  const form = normalizeForm(draft);
   const [error, setError] = useState<string | null>(cancelled ? r.cancelled : null);
   const [loading, setLoading] = useState(false);
   const closed = remaining <= 0;
@@ -54,7 +72,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
   );
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
-    setForm((f) => ({ ...f, [key]: value }));
+    setDraft((f) => normalizeForm({ ...f, [key]: value }));
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -102,7 +120,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           <Field label={r.firstName}>
             <input
               required
-              value={form.firstName}
+              value={form.firstName ?? ""}
               onChange={(e) => update("firstName", e.target.value)}
               autoComplete="given-name"
             />
@@ -110,7 +128,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           <Field label={r.lastName}>
             <input
               required
-              value={form.lastName}
+              value={form.lastName ?? ""}
               onChange={(e) => update("lastName", e.target.value)}
               autoComplete="family-name"
             />
@@ -120,7 +138,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           <input
             required
             type="email"
-            value={form.email}
+            value={form.email ?? ""}
             onChange={(e) => update("email", e.target.value)}
             autoComplete="email"
           />
@@ -130,14 +148,14 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
             required
             type="tel"
             placeholder="+41 79 000 00 00"
-            value={form.phone}
+            value={form.phone ?? ""}
             onChange={(e) => update("phone", e.target.value)}
             autoComplete="tel"
           />
         </Field>
         <Field label={r.club}>
           <input
-            value={form.club}
+            value={form.club ?? ""}
             onChange={(e) => update("club", e.target.value)}
             placeholder="Badminton Lausanne Association"
           />
@@ -149,7 +167,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           <label className="flex cursor-pointer items-start gap-3 py-2">
             <input
               type="checkbox"
-              checked={form.doubles}
+              checked={Boolean(form.doubles)}
               onChange={(e) => update("doubles", e.target.checked)}
               className="mt-1"
             />
@@ -192,7 +210,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
               </div>
               <Field label={r.partner}>
                 <input
-                  value={form.doublesPartner}
+                  value={form.doublesPartner ?? ""}
                   onChange={(e) => update("doublesPartner", e.target.value)}
                   placeholder={r.partnerPlaceholder}
                 />
@@ -205,7 +223,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
         <label className="flex cursor-pointer items-start gap-3 rounded-3xl border border-wine/10 bg-white p-5">
           <input
             type="checkbox"
-            checked={form.aperitif}
+            checked={Boolean(form.aperitif)}
             onChange={(e) => update("aperitif", e.target.checked)}
             className="mt-1"
           />
@@ -213,6 +231,19 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
             <strong className="text-wine">{r.aperitifLabel}</strong>
             <span className="text-muted"> — {formatChf(tournament.prices.aperitif)}</span>
             <p className="mt-1 text-sm text-muted">{r.aperitifHelp}</p>
+          </span>
+        </label>
+
+        <label className="flex cursor-pointer items-start gap-3 rounded-3xl border border-wine/10 bg-white p-5">
+          <input
+            type="checkbox"
+            checked={Boolean(form.photoConsent)}
+            onChange={(e) => update("photoConsent", e.target.checked)}
+            className="mt-1"
+          />
+          <span>
+            <strong className="text-wine">{r.photoConsentLabel}</strong>
+            <p className="mt-1 text-sm text-muted">{r.photoConsentHelp}</p>
           </span>
         </label>
       </div>
@@ -241,6 +272,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
         <p className="mt-4 text-xs leading-5 text-pink/75">
           {stripeEnabled ? r.payStripe : r.payDemo}
         </p>
+        <p className="mt-3 text-xs leading-5 text-pink/75">{r.insurance}</p>
         {error ? <p className="mt-4 rounded-2xl bg-pink/15 px-3 py-2 text-sm text-white">{error}</p> : null}
         <button
           type="submit"
