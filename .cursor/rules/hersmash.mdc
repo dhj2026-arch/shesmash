@@ -1,0 +1,15 @@
+---
+description: HerSmash site conventions — bilingual copy, registration fields, Vercel deploy
+globs: "**/*.{ts,tsx,css,md}"
+alwaysApply: true
+---
+
+# HerSmash
+
+Standalone Next.js tournament site (not Databricks). Public name HerSmash; folder `SheSmash`. Full handoff: `AGENTS.md`. Workflows: `.cursor/skills/hersmash/SKILL.md`.
+
+- Facts in `lib/config.ts`. All FR/EN user copy in `lib/i18n.ts`. Add keys to **both** (`const en: typeof fr`). French uses feminine forms.
+- New registration fields: types → validate → form (`normalizeForm`) → Postgres `add column if not exists` + INSERT + CSV → admin if needed.
+- Inputs must stay controlled: never pass `undefined` to `value` / `checked`.
+- Push `main` deploys https://hersmash.vercel.app. Confirm production after shipping.
+- Do not commit `.env.local` or `data/registrations.json`.

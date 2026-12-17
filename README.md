@@ -69,3 +69,7 @@ Registrations are stored in Postgres when `DATABASE_URL` (or `POSTGRES_URL`) is 
 ## Config
 
 Facts (prices, venue, times) live in `lib/config.ts`. All FR/EN copy lives in `lib/i18n.ts`. Playing levels are `levelIds` in `lib/config.ts`, with their labels in `register.levels`.
+
+## Agent handoff
+
+Cursor and other coding agents should start from [`AGENTS.md`](AGENTS.md). Project skill: [`.cursor/skills/hersmash/SKILL.md`](.cursor/skills/hersmash/SKILL.md). Planned anti-spam work: [`docs/plans/registration-abuse-protection.md`](docs/plans/registration-abuse-protection.md).
