@@ -49,7 +49,7 @@ const fr = {
     items: [
       {
         title: "Accueil",
-        detail: "Ouverture de la salle, retrait des dossards et café.",
+        detail: "Ouverture de la salle, retrait des dossards, paiement (espèces ou TWINT) et café.",
       },
       {
         title: "Entraînements",
@@ -145,7 +145,7 @@ const fr = {
     ribbon: "Inscription",
     title: "Rejoindre HerSmash",
     intro:
-      "{date}, {start}–{end}, {venue}. Les inscriptions ferment le jour du tournoi, à l’ouverture de la salle. Paiement par carte, Apple Pay ou TWINT.",
+      "{date}, {start}–{end}, {venue}. Les inscriptions ferment le jour du tournoi, à l’ouverture de la salle. Paiement sur place, en espèces ou par TWINT.",
     insuranceTitle: "Assurance",
     insurance:
       "L’assurance est à la charge des participantes. L’inscription ne couvre pas l’assurance.",
@@ -181,22 +181,18 @@ const fr = {
     summary: "Votre inscription",
     remaining: "{remaining} places restantes sur {capacity}",
     pickOne: "Choisissez au moins une option.",
-    total: "Total",
-    payStripe: "Paiement par carte, Apple Pay ou TWINT via Stripe.",
-    payDemo:
-      "Paiement par carte, Apple Pay ou TWINT — mode démonstration (Stripe n’est pas encore configuré).",
-    submitPay: "Payer et confirmer",
-    submitDemo: "Confirmer (démo)",
-    redirecting: "Redirection…",
-    cancelled: "Paiement annulé. Vous pouvez réessayer.",
+    toBring: "À préparer",
+    payOnsite: "Pas de paiement en ligne. Le jour du tournoi, apportez ce montant à l’accueil — espèces ou TWINT.",
+    submit: "Confirmer l’inscription",
+    saving: "Enregistrement…",
     genericError: "Une erreur est survenue.",
   },
   thanks: {
     ribbon: "C’est dans la raquette",
     title: "Merci",
-    demo: "Inscription enregistrée en mode démonstration (paiement Stripe non configuré). Dès que TWINT et Apple Pay seront branchés, le vrai paiement prendra le relais.",
-    paid: "Votre inscription est confirmée. Un e-mail de reçu Stripe vous parviendra. Rendez-vous le 14 mars au Vieux-Moulin.",
-    pending: "Nous finalisons la confirmation du paiement. Si rien n’arrive, écrivez-nous.",
+    body: "Votre inscription est enregistrée. Rendez-vous le 14 mars au Vieux-Moulin.",
+    amountLabel: "À préparer le jour J",
+    payHint: "Paiement à l’accueil, en espèces ou par TWINT.",
     back: "Retour à l’accueil",
   },
   admin: {
@@ -210,6 +206,13 @@ const fr = {
     cols: ["Nom", "Contact", "Niveau", "Épreuves", "Photos", "Montant", "Statut"],
     photoYes: "Oui",
     photoNo: "Non",
+    statusLabel: {
+      confirmed: "À payer sur place",
+      demo: "Démo",
+      paid: "Payé",
+      pending: "En attente",
+      cancelled: "Annulé",
+    },
     with: "avec {name}",
     qrTitle: "QR pour les flyers",
     qrIntro:
@@ -280,7 +283,7 @@ const en: typeof fr = {
     items: [
       {
         title: "Welcome",
-        detail: "Doors open, pick up your number, coffee.",
+        detail: "Doors open, pick up your number, pay (cash or TWINT), coffee.",
       },
       {
         title: "Training",
@@ -374,7 +377,7 @@ const en: typeof fr = {
     ribbon: "Register",
     title: "Join HerSmash",
     intro:
-      "{date}, {start}–{end}, {venue}. Registration closes on tournament day, when the hall opens. Pay by card, Apple Pay or TWINT.",
+      "{date}, {start}–{end}, {venue}. Registration closes on tournament day, when the hall opens. Pay on the day, in cash or by TWINT.",
     insuranceTitle: "Insurance",
     insurance:
       "Insurance is the responsibility of the participants. Registration does not cover insurance.",
@@ -406,22 +409,18 @@ const en: typeof fr = {
     summary: "Your entry",
     remaining: "{remaining} places left of {capacity}",
     pickOne: "Choose at least one option.",
-    total: "Total",
-    payStripe: "Pay by card, Apple Pay or TWINT via Stripe.",
-    payDemo:
-      "Pay by card, Apple Pay or TWINT — demo mode (Stripe is not configured yet).",
-    submitPay: "Pay and confirm",
-    submitDemo: "Confirm (demo)",
-    redirecting: "Redirecting…",
-    cancelled: "Payment cancelled. You can try again.",
+    toBring: "To bring",
+    payOnsite: "No online payment. On the day, bring this amount to reception — cash or TWINT.",
+    submit: "Confirm registration",
+    saving: "Saving…",
     genericError: "Something went wrong.",
   },
   thanks: {
     ribbon: "It’s in the racket",
     title: "Thank you",
-    demo: "Your entry is saved in demo mode (Stripe is not configured). Once TWINT and Apple Pay are connected, real payment will take over.",
-    paid: "Your entry is confirmed. A Stripe receipt will arrive by email. See you on 14 March at Vieux-Moulin.",
-    pending: "We are confirming your payment. If nothing arrives, please write to us.",
+    body: "Your entry is saved. See you on 14 March at Vieux-Moulin.",
+    amountLabel: "To bring on the day",
+    payHint: "Pay at reception, in cash or by TWINT.",
     back: "Back to the homepage",
   },
   admin: {
@@ -435,6 +434,13 @@ const en: typeof fr = {
     cols: ["Name", "Contact", "Level", "Events", "Photos", "Amount", "Status"],
     photoYes: "Yes",
     photoNo: "No",
+    statusLabel: {
+      confirmed: "Pay on the day",
+      demo: "Demo",
+      paid: "Paid",
+      pending: "Pending",
+      cancelled: "Cancelled",
+    },
     with: "with {name}",
     qrTitle: "QR codes for flyers",
     qrIntro:

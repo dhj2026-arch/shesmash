@@ -43,7 +43,7 @@ gh api repos/dhj2026-arch/shesmash/commits/$(git rev-parse HEAD)/status
 # then open https://hersmash.vercel.app/fr/inscription and /en/inscription
 ```
 
-Vercel builds with **npm**. Production is still in Stripe demo mode until keys are set.
+Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked.
 
 ## Do not
 

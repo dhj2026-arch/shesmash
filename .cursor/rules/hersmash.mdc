@@ -11,5 +11,6 @@ Standalone Next.js tournament site (not Databricks). Public name HerSmash; folde
 - Facts in `lib/config.ts`. All FR/EN user copy in `lib/i18n.ts`. Add keys to **both** (`const en: typeof fr`). French uses feminine forms.
 - New registration fields: types → validate → form (`normalizeForm`) → Postgres `add column if not exists` + INSERT + CSV → admin if needed.
 - Inputs must stay controlled: never pass `undefined` to `value` / `checked`.
+- Payment is onsite (cash or TWINT). Do not wire Stripe unless asked. Show the amount to bring on the form and thank-you page.
 - Push `main` deploys https://hersmash.vercel.app. Confirm production after shipping.
 - Do not commit `.env.local` or `data/registrations.json`.

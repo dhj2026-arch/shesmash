@@ -8,8 +8,6 @@ import { computeAmount, lineItems } from "@/lib/pricing";
 type Props = {
   lang: Locale;
   remaining: number;
-  stripeEnabled: boolean;
-  cancelled?: boolean;
 };
 
 type FormState = {
@@ -53,12 +51,12 @@ function normalizeForm(form: Partial<FormState> = {}): FormState {
   };
 }
 
-export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Props) {
+export function RegisterForm({ lang, remaining }: Props) {
   const t = getMessages(lang);
   const r = t.register;
   const [draft, setDraft] = useState<FormState>(empty);
   const form = normalizeForm(draft);
-  const [error, setError] = useState<string | null>(cancelled ? r.cancelled : null);
+  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const closed = remaining <= 0;
 
@@ -266,12 +264,10 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           )}
         </ul>
         <p className="display mt-6 flex justify-between border-t border-pink/20 pt-4 text-3xl text-white not-italic">
-          <span>{r.total}</span>
+          <span>{r.toBring}</span>
           <span>{formatChf(amount)}</span>
         </p>
-        <p className="mt-4 text-xs leading-5 text-pink/75">
-          {stripeEnabled ? r.payStripe : r.payDemo}
-        </p>
+        <p className="mt-4 text-xs leading-5 text-pink/75">{r.payOnsite}</p>
         <p className="mt-3 text-xs leading-5 text-pink/75">{r.insurance}</p>
         {error ? <p className="mt-4 rounded-2xl bg-pink/15 px-3 py-2 text-sm text-white">{error}</p> : null}
         <button
@@ -279,7 +275,7 @@ export function RegisterForm({ lang, remaining, stripeEnabled, cancelled }: Prop
           disabled={loading || amount <= 0}
           className="mt-6 w-full rounded-full bg-pink py-3 text-sm font-semibold text-wine disabled:opacity-50"
         >
-          {loading ? r.redirecting : stripeEnabled ? r.submitPay : r.submitDemo}
+          {loading ? r.saving : r.submit}
         </button>
       </aside>
     </form>

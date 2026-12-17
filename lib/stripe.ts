@@ -1,3 +1,4 @@
+// Unused while payment is onsite (cash or TWINT). Kept for a possible later checkout.
 import Stripe from "stripe";
 import { tournament } from "./config";
 import { getMessages, type Locale } from "./i18n";

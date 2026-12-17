@@ -2,6 +2,8 @@
 
 Status: **planned, not implemented** (11 December 2026).
 
+Update 17 December 2026: payment is **onsite (cash or TWINT)**. Registration no longer uses Stripe. Every confirmed signup still takes a place, so this plan remains relevant — ignore the Stripe/`pending` branches.
+
 Goal: stop fake or spam registrations. A 6-digit code is emailed to the address on the form, and it must be entered before a registration takes a place or goes to payment. On top of that, the plan adds a hidden bot trap, a per-IP rate limit, duplicate checks, stricter validation, and admin tools to validate, flag and delete entries.
 
 Decisions so far:

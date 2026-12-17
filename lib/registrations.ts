@@ -56,7 +56,7 @@ async function writeRows(registrations: Registration[]) {
 }
 
 function occupiesSpot(reg: Registration, now = Date.now()) {
-  if (reg.status === "paid" || reg.status === "demo") return true;
+  if (reg.status === "paid" || reg.status === "demo" || reg.status === "confirmed") return true;
   if (reg.status === "pending") {
     return now - new Date(reg.createdAt).getTime() < PENDING_TTL_MS;
   }
@@ -161,7 +161,7 @@ export function postgresStore(sql: Sql): Store {
       await init();
       const [row] = await sql`
         select count(*)::int as taken from registrations
-        where status in ('paid', 'demo')
+        where status in ('paid', 'demo', 'confirmed')
           or (status = 'pending' and created_at > now() - interval '1 hour')
       `;
       return Number(row.taken);
@@ -183,7 +183,7 @@ export function postgresStore(sql: Sql): Store {
           ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf}
         where (
           select count(*) from registrations
-          where status in ('paid', 'demo')
+          where status in ('paid', 'demo', 'confirmed')
             or (status = 'pending' and created_at > now() - interval '1 hour')
         ) < ${tournament.capacity}
         returning id
@@ -231,7 +231,7 @@ export function listRegistrations() {
 
 export async function createRegistration(
   input: RegistrationInput,
-  status: RegistrationStatus = "pending",
+  status: RegistrationStatus = "confirmed",
 ) {
   const registration: Registration = {
     id: crypto.randomUUID(),

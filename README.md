@@ -2,7 +2,7 @@
 
 Website for the HerSmash girls’ and women’s badminton day — **Sunday 14 March 2027**, Salle Omnisports du Vieux-Moulin, Lausanne.
 
-The public site is bilingual (**French** `/fr`, **English** `/en`). Registrations: doubles only (CHF 8.– per player) in three levels (beginner, intermediate, advanced), and the apéro (CHF 10.–), which can also be booked on its own. Payments: card, Apple Pay, TWINT via Stripe.
+The public site is bilingual (**French** `/fr`, **English** `/en`). Registrations: doubles only (CHF 8.– per player) in three levels (beginner, intermediate, advanced), and the apéro (CHF 10.–), which can also be booked on its own. Payment is **on the day**, in cash or by TWINT — the form only records the entry and shows how much to bring.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ bun run dev   # or npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) (redirects to `/fr` or `/en` from the browser language).
 
-Without Stripe keys, the form still records an inscription and lands on the thank-you page (demo mode).
+The form records the inscription and sends the participant to a thank-you page with the amount to bring on the day.
 
 ## Flyer QR codes
 
@@ -44,21 +44,9 @@ npm run render:fr && npm run render:en
 npm run poster:fr && npm run poster:en
 ```
 
-## Stripe (card, Apple Pay, TWINT)
+## Payment
 
-1. Create a **Swiss** Stripe account (currency CHF).
-2. Enable **TWINT** and wallets (Apple Pay / Google Pay) in the Dashboard.
-3. Put the keys in `.env.local`:
-
-```
-STRIPE_SECRET_KEY=sk_test_...
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
-STRIPE_WEBHOOK_SECRET=whsec_...
-NEXT_PUBLIC_SITE_URL=https://your-domain.ch
-```
-
-4. Webhook endpoint: `POST /api/webhooks/stripe` for `checkout.session.completed` and `checkout.session.expired`.
-5. For Apple Pay in production, add the domain in Stripe → Payment method domains.
+No online payment. Participants pay at reception on 14 March 2027, **cash or TWINT**. Registration stores the entry (`status: confirmed`) and shows the total to bring (doubles CHF 8.–, apéro CHF 10.–). Stripe files remain in the repo unused.
 
 ## Admin
 

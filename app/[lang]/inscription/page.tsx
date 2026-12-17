@@ -4,7 +4,6 @@ import { RegisterForm } from "@/components/RegisterForm";
 import { isRegistrationOpen, tournament } from "@/lib/config";
 import { getMessages, interpolate, isLocale } from "@/lib/i18n";
 import { getStats } from "@/lib/registrations";
-import { hasStripe } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
@@ -20,14 +19,11 @@ export async function generateMetadata({
 
 export default async function InscriptionPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ lang: string }>;
-  searchParams: Promise<{ annule?: string }>;
 }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const query = await searchParams;
   const t = getMessages(lang);
   const stats = await getStats();
   const open = isRegistrationOpen();
@@ -61,12 +57,7 @@ export default async function InscriptionPage({
             </p>
           </div>
         ) : (
-          <RegisterForm
-            lang={lang}
-            remaining={stats.remaining}
-            stripeEnabled={hasStripe()}
-            cancelled={query.annule === "1"}
-          />
+          <RegisterForm lang={lang} remaining={stats.remaining} />
         )}
       </div>
     </section>

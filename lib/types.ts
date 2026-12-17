@@ -1,6 +1,6 @@
 import type { LevelId } from "./config";
 
-export type RegistrationStatus = "pending" | "paid" | "cancelled" | "demo";
+export type RegistrationStatus = "pending" | "paid" | "cancelled" | "demo" | "confirmed";
 
 export type Registration = {
   id: string;

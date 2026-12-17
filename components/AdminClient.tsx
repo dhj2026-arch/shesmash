@@ -160,7 +160,7 @@ export function AdminClient({
                 </td>
                 <td className="px-4 py-3">{row.photoConsent ? a.photoYes : a.photoNo}</td>
                 <td className="px-4 py-3">{formatChf(row.amountChf)}</td>
-                <td className="px-4 py-3">{row.status}</td>
+                <td className="px-4 py-3">{a.statusLabel[row.status] ?? row.status}</td>
               </tr>
             ))}
           </tbody>

@@ -6,10 +6,10 @@
 | --- | --- |
 | `/[lang]` | Home: Hero, Schedule, Venue, Project, Partners |
 | `/[lang]/inscription` | Registration |
-| `/[lang]/merci` | Thank-you after demo or Stripe |
+| `/[lang]/merci` | Thank-you with amount to bring (cash or TWINT) |
 | `/[lang]/regles` | Animated rules + Remotion video |
 | `/[lang]/admin` | Organiser list, CSV, flyer QR |
-| `POST /api/register` | Create registration, Stripe session or demo redirect |
+| `POST /api/register` | Create confirmed registration, redirect to thank-you |
 | `POST /api/webhooks/stripe` | `checkout.session.completed` → paid; `expired` → cancelled |
 | `POST /api/admin/login` | Sets `hersmash_admin` cookie to raw `ADMIN_PASSWORD` |
 | `GET /api/admin/export` | CSV |
@@ -26,7 +26,7 @@ Locales: `fr` (default), `en`. Middleware sets `x-hersmash-locale` and `hersmash
 | `lib/types.ts` | `Registration` / `RegistrationInput` |
 | `lib/validate.ts` | POST body parsing |
 | `lib/registrations.ts` | File store + Neon store, capacity, CSV |
-| `lib/pricing.ts` | CHF totals and Stripe line items |
+| `lib/pricing.ts` | CHF totals shown as amount to bring |
 | `lib/stripe.ts` | Checkout session |
 | `lib/admin.ts` | Cookie check |
 | `lib/rules.ts` | Rules page copy and quiz |
@@ -39,11 +39,9 @@ Locales: `fr` (default), `en`. Middleware sets `x-hersmash-locale` and `hersmash
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin (Stripe redirects, metadata) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin (thank-you links, metadata) |
 | `QR_SITE_URL` | Optional override encoded in flyer QRs |
-| `STRIPE_SECRET_KEY` | Empty → demo mode |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe.js (unused until Checkout is live) |
-| `STRIPE_WEBHOOK_SECRET` | Webhook signature |
+| `STRIPE_*` | Unused. Payment is onsite. |
 | `DATABASE_URL` / `POSTGRES_URL` | Neon. Empty → `data/registrations.json` |
 | `ADMIN_PASSWORD` | Admin gate |
 
@@ -51,7 +49,7 @@ Planned (abuse-protection plan, not in `.env.example` yet): `SMTP_USER`, `SMTP_P
 
 ## Registration record
 
-`id`, `createdAt`, `status` (`pending` \| `paid` \| `cancelled` \| `demo`), identity fields, `level` (empty if apéro-only), `doubles`, `doublesPartner`, `aperitif`, `photoConsent`, `club`, `amountChf`, optional Stripe ids.
+`id`, `createdAt`, `status` (`confirmed` for new entries; legacy `pending` \| `paid` \| `cancelled` \| `demo`), identity fields, `level` (empty if apéro-only), `doubles`, `doublesPartner`, `aperitif`, `photoConsent`, `club`, `amountChf`. `confirmed`, `paid` and `demo` occupy a place.
 
 Pending rows hold a place for 1 hour (`PENDING_TTL_MS`). Paid and demo always count.
 
@@ -72,10 +70,10 @@ Fonts: Barlow Condensed (display), Outfit (body).
 ## Current shipped behaviour (Dec 2026)
 
 - Doubles-only, three levels, optional apéro
-- Insurance disclaimer on `/inscription` (banner + payment sidebar)
+- Insurance disclaimer on `/inscription`
 - Optional photo-consent checkbox; admin column Photos Oui/Non; CSV `photoConsent`
+- Payment onsite (cash or TWINT); form shows amount to bring; thank-you repeats it
 - Live site: https://hersmash.vercel.app (Vercel from `main`)
-- Stripe keys not set in production → demo confirmations still take capacity
 - Abuse-protection plan is **not** implemented
 
 ## Local commands
