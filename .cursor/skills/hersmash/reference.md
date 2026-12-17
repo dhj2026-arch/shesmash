@@ -6,10 +6,13 @@
 | --- | --- |
 | `/[lang]` | Home: Hero, Schedule, Venue, Project, Partners |
 | `/[lang]/inscription` | Registration |
+| `/[lang]/inscription/verifier` | 6-digit email code |
 | `/[lang]/merci` | Thank-you with amount to bring (cash or TWINT) |
 | `/[lang]/regles` | Animated rules + Remotion video |
 | `/[lang]/admin` | Organiser list, CSV, flyer QR |
-| `POST /api/register` | Create confirmed registration, redirect to thank-you |
+| `POST /api/register` | Save unverified entry, email (or log) a 6-digit code |
+| `POST /api/register/verify` | Confirm code, take a place, redirect to thank-you |
+| `POST /api/register/resend` | New code, max 3, 60s apart |
 | `POST /api/webhooks/stripe` | `checkout.session.completed` → paid; `expired` → cancelled |
 | `POST /api/admin/login` | Sets `hersmash_admin` cookie to raw `ADMIN_PASSWORD` |
 | `GET /api/admin/export` | CSV |
@@ -44,12 +47,15 @@ Locales: `fr` (default), `en`. Middleware sets `x-hersmash-locale` and `hersmash
 | `STRIPE_*` | Unused. Payment is onsite. |
 | `DATABASE_URL` / `POSTGRES_URL` | Neon. Empty → `data/registrations.json` |
 | `ADMIN_PASSWORD` | Admin gate |
+| `SMTP_USER` / `SMTP_PASS` | Gmail app password for the verification code |
+| `SMTP_FROM` | Optional From header |
+| `EMAIL_CODE_SECRET` | Optional HMAC secret; falls back to `ADMIN_PASSWORD` |
 
-Planned (abuse-protection plan, not in `.env.example` yet): `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `IP_SALT`.
+Still planned: `IP_SALT` for rate limits.
 
 ## Registration record
 
-`id`, `createdAt`, `status` (`confirmed` for new entries; legacy `pending` \| `paid` \| `cancelled` \| `demo`), identity fields, `level` (empty if apéro-only), `doubles`, `doublesPartner`, `aperitif`, `photoConsent`, `club`, `amountChf`. `confirmed`, `paid` and `demo` occupy a place.
+`id`, `createdAt`, `status` (`unverified` until the email code is entered, then `confirmed`; legacy `pending` \| `paid` \| `cancelled` \| `demo`), identity fields, `level` (empty if apéro-only), `doubles`, `doublesPartner`, `aperitif`, `photoConsent`, `club`, `amountChf`, hashed email code fields. `confirmed`, `paid` and `demo` occupy a place. `unverified` does not.
 
 Pending rows hold a place for 1 hour (`PENDING_TTL_MS`). Paid and demo always count.
 
@@ -73,8 +79,9 @@ Fonts: Barlow Condensed (display), Outfit (body).
 - Insurance disclaimer on `/inscription`
 - Optional photo-consent checkbox; admin column Photos Oui/Non; CSV `photoConsent`
 - Payment onsite (cash or TWINT); form shows amount to bring; thank-you repeats it
+- Email code required before a place is taken
 - Live site: https://hersmash.vercel.app (Vercel from `main`)
-- Abuse-protection plan is **not** implemented
+- Remaining abuse-protection (rate limits, bot trap, admin delete) is **not** implemented
 
 ## Local commands
 

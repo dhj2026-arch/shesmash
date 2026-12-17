@@ -43,7 +43,7 @@ gh api repos/dhj2026-arch/shesmash/commits/$(git rev-parse HEAD)/status
 # then open https://hersmash.vercel.app/fr/inscription and /en/inscription
 ```
 
-Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked.
+Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked. Email verification uses Gmail `SMTP_USER` / `SMTP_PASS`; locally the code is shown on the verify page.
 
 ## Do not
 

@@ -125,9 +125,9 @@ In [`components/AdminClient.tsx`](../../components/AdminClient.tsx), with a new 
 - [ ] `lib/rateLimit.ts` (hashed IP, Postgres attempts table, in-memory fallback), applied to register, verify, resend and admin login
 - [ ] Stricter `lib/validate.ts` and the new FR/EN errors
 - [ ] Duplicate checks and the `ip_hash` column in `lib/registrations.ts`
-- [ ] `nodemailer` and `lib/mailer.ts` (Gmail SMTP, FR/EN email, console fallback)
-- [ ] Code flow: status `unverified`, hashed code, `/api/register/verify`, `/api/register/resend`, and the `/[lang]/inscription/verifier` page
-- [ ] After verification: Stripe gives `pending` (30-min hold, Checkout `expires_at`); without Stripe it gives `confirmed`; thank-you page updated
+- [x] `nodemailer` and `lib/mailer.ts` (Gmail SMTP, FR/EN email, console fallback)
+- [x] Code flow: status `unverified`, hashed code, `/api/register/verify`, `/api/register/resend`, and the `/[lang]/inscription/verifier` page
+- [x] After verification: onsite payment path sets `confirmed` and the thank-you page (Stripe unused)
 - [ ] Admin: delete and manual-validate routes and buttons, suspect badges, status filter
 - [ ] CSV formula escaping; HMAC admin cookie through `lib/adminAuth.ts`
 - [ ] Tests, build, local end-to-end run, Vercel SMTP env vars, commit, push, deploy check

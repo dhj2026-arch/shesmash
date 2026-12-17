@@ -1,6 +1,12 @@
 import type { LevelId } from "./config";
 
-export type RegistrationStatus = "pending" | "paid" | "cancelled" | "demo" | "confirmed";
+export type RegistrationStatus =
+  | "pending"
+  | "paid"
+  | "cancelled"
+  | "demo"
+  | "confirmed"
+  | "unverified";
 
 export type Registration = {
   id: string;
@@ -20,6 +26,11 @@ export type Registration = {
   amountChf: number;
   stripeSessionId?: string;
   paidAt?: string;
+  codeHash?: string;
+  codeExpiresAt?: string;
+  codeAttempts?: number;
+  codeSentCount?: number;
+  codeSentAt?: string;
 };
 
 export type RegistrationInput = {

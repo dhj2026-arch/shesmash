@@ -86,9 +86,12 @@ export function RegisterForm({ lang, remaining }: Props) {
           locale: lang,
         }),
       });
-      const data = (await res.json()) as { error?: string; url?: string };
+      const data = (await res.json()) as { error?: string; url?: string; id?: string; devCode?: string };
       if (!res.ok || !data.url) {
         throw new Error(data.error || t.errors.registerFailed);
+      }
+      if (data.id && data.devCode) {
+        sessionStorage.setItem(`hersmash-dev-code:${data.id}`, data.devCode);
       }
       window.location.href = data.url;
     } catch (err) {
@@ -141,6 +144,7 @@ export function RegisterForm({ lang, remaining }: Props) {
             autoComplete="email"
           />
         </Field>
+        <p className="-mt-3 text-xs text-muted">{r.emailCodeHelp}</p>
         <Field label={r.phone}>
           <input
             required

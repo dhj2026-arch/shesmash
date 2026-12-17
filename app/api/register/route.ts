@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { isRegistrationOpen } from "@/lib/config";
 import { getMessages } from "@/lib/i18n";
-import { createRegistration } from "@/lib/registrations";
+import { mailerConfigured, sendVerificationEmail } from "@/lib/mailer";
+import { createUnverifiedRegistration } from "@/lib/registrations";
 import { localeFromBody, validateRegistration } from "@/lib/validate";
 
 export async function POST(request: Request) {
@@ -19,15 +20,15 @@ export async function POST(request: Request) {
   }
 
   try {
-    const registration = await createRegistration(parsed.data, "confirmed");
+    const { registration, code } = await createUnverifiedRegistration(parsed.data);
+    await sendVerificationEmail(registration.email, code, lang);
     const origin = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;
     return NextResponse.json({
-      url: `${origin}/${lang}/merci?id=${registration.id}`,
+      url: `${origin}/${lang}/inscription/verifier?id=${registration.id}`,
+      id: registration.id,
+      ...(!mailerConfigured() ? { devCode: code } : {}),
     });
   } catch (err) {
-    if (err instanceof Error && err.message === "COMPLET") {
-      return NextResponse.json({ error: errors.full }, { status: 409 });
-    }
     console.error(err);
     return NextResponse.json({ error: errors.server }, { status: 500 });
   }

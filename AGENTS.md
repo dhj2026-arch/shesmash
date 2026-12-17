@@ -31,7 +31,8 @@ This is a **standalone Next.js / Vercel site**. It is not a Databricks, Salesfor
 - Default locale **French** (`/fr`). English is `/en`. Middleware in `middleware.ts` redirects `/` from `Accept-Language` or the `hersmash_lang` cookie.
 - Copy: `lib/i18n.ts`. Facts (date, prices, venue, capacity): `lib/config.ts`.
 - Registrations: Neon/Postgres when `DATABASE_URL` is set; otherwise `data/registrations.json` (gitignored).
-- Payments: **on the day, cash or TWINT**. The form only records the entry (`status: confirmed`, counts toward capacity) and shows the amount to bring. Stripe Checkout is unused.
+- Payments: **on the day, cash or TWINT**. After email verification, the entry is `confirmed` (counts toward capacity) and the thank-you page shows the amount to bring. Stripe Checkout is unused.
+- Email: a 6-digit code must be entered before the place is taken (`unverified` does not occupy capacity). Gmail SMTP via `SMTP_USER` / `SMTP_PASS`. Without SMTP, the code is logged and shown on the verify page for local testing.
 - Admin: `/fr/admin` or `/en/admin`, cookie auth via `ADMIN_PASSWORD`.
 - Rules video: Remotion project in `video/` (separate `package.json`).
 
@@ -67,7 +68,7 @@ Do not commit `.env.local`, `data/registrations.json`, or secrets.
 
 ## Open work
 
-Planned, not built: email verification + anti-spam. Follow [`docs/plans/registration-abuse-protection.md`](docs/plans/registration-abuse-protection.md). Every confirmed signup takes a place, so the plan still matters. Ignore the Stripe branches in that plan — payment is onsite.
+Email verification is built. Remaining anti-spam (bot trap, rate limits, duplicate caps, admin delete) is still in [`docs/plans/registration-abuse-protection.md`](docs/plans/registration-abuse-protection.md) — ask before doing it.
 
 Other likely follow-ups: HMAC admin cookie; CSV formula escaping; marking onsite payments in admin.
 

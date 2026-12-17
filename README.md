@@ -15,7 +15,7 @@ bun run dev   # or npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) (redirects to `/fr` or `/en` from the browser language).
 
-The form records the inscription and sends the participant to a thank-you page with the amount to bring on the day.
+The form emails a 6-digit code, then records the inscription and shows the amount to bring on the day. Without `SMTP_USER` / `SMTP_PASS`, the code is printed in the server log and shown on the verification page.
 
 ## Flyer QR codes
 

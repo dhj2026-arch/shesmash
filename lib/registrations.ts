@@ -2,18 +2,42 @@ import { neon } from "@neondatabase/serverless";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { tournament } from "./config";
+import {
+  CODE_MAX_ATTEMPTS,
+  CODE_MAX_SENDS,
+  CODE_RESEND_MS,
+  CODE_TTL_MS,
+  emailCodeMatches,
+  generateEmailCode,
+  hashEmailCode,
+  normalizeEmailCode,
+} from "./emailCode";
 import { computeAmount } from "./pricing";
 import type { Registration, RegistrationInput, RegistrationStatus } from "./types";
 
 const PENDING_TTL_MS = 60 * 60 * 1000;
 
-export type RegistrationPatch = Partial<Pick<Registration, "status" | "stripeSessionId" | "paidAt">>;
+export type RegistrationPatch = Partial<
+  Pick<
+    Registration,
+    | "status"
+    | "stripeSessionId"
+    | "paidAt"
+    | "codeHash"
+    | "codeExpiresAt"
+    | "codeAttempts"
+    | "codeSentCount"
+    | "codeSentAt"
+  >
+>;
 
 type Store = {
   countTaken(): Promise<number>;
   list(): Promise<Registration[]>;
   insertIfRoom(registration: Registration): Promise<boolean>;
+  insertUnverified(registration: Registration): Promise<void>;
   update(id: string, patch: RegistrationPatch): Promise<Registration | null>;
+  confirmIfRoom(id: string): Promise<Registration | "full" | "missing">;
   find(key: "id" | "stripeSessionId", value: string): Promise<Registration | null>;
 };
 
@@ -22,7 +46,6 @@ export type Sql = (
   ...values: unknown[]
 ) => Promise<Record<string, unknown>[]>;
 
-// Local development without DATABASE_URL. Vercel functions cannot write to the project folder.
 const DATA_PATH = path.join(process.cwd(), "data", "registrations.json");
 
 let writeQueue: Promise<void> = Promise.resolve();
@@ -34,6 +57,14 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
     () => undefined,
   );
   return run;
+}
+
+function samePerson(a: Registration, b: Pick<Registration, "email" | "firstName" | "lastName">) {
+  return (
+    a.email.toLowerCase() === b.email.toLowerCase() &&
+    a.firstName.toLowerCase() === b.firstName.toLowerCase() &&
+    a.lastName.toLowerCase() === b.lastName.toLowerCase()
+  );
 }
 
 async function readRows(): Promise<Registration[]> {
@@ -79,12 +110,43 @@ const fileStore: Store = {
       return true;
     });
   },
+  insertUnverified(registration) {
+    return withLock(async () => {
+      const rows = (await readRows()).filter(
+        (r) => !(r.status === "unverified" && samePerson(r, registration)),
+      );
+      rows.push(registration);
+      await writeRows(rows);
+    });
+  },
   update(id, patch) {
     return withLock(async () => {
       const rows = await readRows();
       const index = rows.findIndex((r) => r.id === id);
       if (index === -1) return null;
       rows[index] = { ...rows[index], ...patch };
+      await writeRows(rows);
+      return rows[index];
+    });
+  },
+  confirmIfRoom(id) {
+    return withLock(async () => {
+      const rows = await readRows();
+      const index = rows.findIndex((r) => r.id === id);
+      if (index === -1) return "missing";
+      const current = rows[index];
+      if (current.status === "confirmed" || current.status === "paid" || current.status === "demo") {
+        return current;
+      }
+      if (current.status !== "unverified") return "missing";
+      if (rows.filter((r) => occupiesSpot(r)).length >= tournament.capacity) return "full";
+      rows[index] = {
+        ...current,
+        status: "confirmed",
+        codeHash: undefined,
+        codeExpiresAt: undefined,
+        codeAttempts: 0,
+      };
       await writeRows(rows);
       return rows[index];
     });
@@ -116,12 +178,16 @@ function fromRow(r: Record<string, unknown>): Registration {
     amountChf: Number(r.amount_chf),
     stripeSessionId: r.stripe_session_id ? String(r.stripe_session_id) : undefined,
     paidAt: r.paid_at ? toIso(r.paid_at) : undefined,
+    codeHash: r.code_hash ? String(r.code_hash) : undefined,
+    codeExpiresAt: r.code_expires_at ? toIso(r.code_expires_at) : undefined,
+    codeAttempts: Number(r.code_attempts ?? 0),
+    codeSentCount: Number(r.code_sent_count ?? 0),
+    codeSentAt: r.code_sent_at ? toIso(r.code_sent_at) : undefined,
   };
 }
 
 export function postgresStore(sql: Sql): Store {
   let ready: Promise<unknown> | null = null;
-  // age_group and singles are kept (nullable) so rows from the earlier format still load.
   const migrate = async () => {
     await sql`
       create table if not exists registrations (
@@ -142,11 +208,21 @@ export function postgresStore(sql: Sql): Store {
         club text not null default '',
         amount_chf integer not null,
         stripe_session_id text,
-        paid_at timestamptz
+        paid_at timestamptz,
+        code_hash text,
+        code_expires_at timestamptz,
+        code_attempts integer not null default 0,
+        code_sent_count integer not null default 0,
+        code_sent_at timestamptz
       )
     `;
     await sql`alter table registrations add column if not exists level text not null default ''`;
     await sql`alter table registrations add column if not exists photo_consent boolean not null default false`;
+    await sql`alter table registrations add column if not exists code_hash text`;
+    await sql`alter table registrations add column if not exists code_expires_at timestamptz`;
+    await sql`alter table registrations add column if not exists code_attempts integer not null default 0`;
+    await sql`alter table registrations add column if not exists code_sent_count integer not null default 0`;
+    await sql`alter table registrations add column if not exists code_sent_at timestamptz`;
     await sql`alter table registrations alter column age_group drop not null`;
     await sql`alter table registrations alter column singles set default false`;
   };
@@ -190,17 +266,72 @@ export function postgresStore(sql: Sql): Store {
       `;
       return rows.length > 0;
     },
+    async insertUnverified(r) {
+      await init();
+      await sql`
+        delete from registrations
+        where status = 'unverified'
+          and lower(email) = ${r.email.toLowerCase()}
+          and lower(first_name) = ${r.firstName.toLowerCase()}
+          and lower(last_name) = ${r.lastName.toLowerCase()}
+      `;
+      await sql`
+        insert into registrations (
+          id, created_at, status, first_name, last_name, email, phone, level,
+          doubles, doubles_partner, aperitif, photo_consent, club, amount_chf,
+          code_hash, code_expires_at, code_attempts, code_sent_count, code_sent_at
+        )
+        values (
+          ${r.id}, ${r.createdAt}::timestamptz, ${r.status}, ${r.firstName}, ${r.lastName},
+          ${r.email}, ${r.phone}, ${r.level}, ${r.doubles}, ${r.doublesPartner},
+          ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf},
+          ${r.codeHash ?? null}, ${r.codeExpiresAt ?? null}::timestamptz,
+          ${r.codeAttempts ?? 0}, ${r.codeSentCount ?? 0}, ${r.codeSentAt ?? null}::timestamptz
+        )
+      `;
+    },
     async update(id, patch) {
       await init();
       const [row] = await sql`
         update registrations set
           status = coalesce(${patch.status ?? null}, status),
           stripe_session_id = coalesce(${patch.stripeSessionId ?? null}, stripe_session_id),
-          paid_at = coalesce(${patch.paidAt ?? null}::timestamptz, paid_at)
+          paid_at = coalesce(${patch.paidAt ?? null}::timestamptz, paid_at),
+          code_hash = coalesce(${patch.codeHash ?? null}, code_hash),
+          code_expires_at = coalesce(${patch.codeExpiresAt ?? null}::timestamptz, code_expires_at),
+          code_attempts = coalesce(${patch.codeAttempts ?? null}, code_attempts),
+          code_sent_count = coalesce(${patch.codeSentCount ?? null}, code_sent_count),
+          code_sent_at = coalesce(${patch.codeSentAt ?? null}::timestamptz, code_sent_at)
         where id = ${id}
         returning *
       `;
       return row ? fromRow(row) : null;
+    },
+    async confirmIfRoom(id) {
+      await init();
+      const existing = await this.find("id", id);
+      if (!existing) return "missing";
+      if (existing.status === "confirmed" || existing.status === "paid" || existing.status === "demo") {
+        return existing;
+      }
+      if (existing.status !== "unverified") return "missing";
+      const rows = await sql`
+        update registrations set
+          status = 'confirmed',
+          code_hash = null,
+          code_expires_at = null,
+          code_attempts = 0
+        where id = ${id}
+          and status = 'unverified'
+          and (
+            select count(*) from registrations
+            where status in ('paid', 'demo', 'confirmed')
+              or (status = 'pending' and created_at > now() - interval '1 hour')
+          ) < ${tournament.capacity}
+        returning *
+      `;
+      if (rows[0]) return fromRow(rows[0]);
+      return "full";
     },
     async find(key, value) {
       await init();
@@ -229,6 +360,45 @@ export function listRegistrations() {
   return store.list();
 }
 
+function withCode(registration: Registration, code: string, sentCount: number) {
+  const now = new Date();
+  return {
+    ...registration,
+    codeHash: hashEmailCode(registration.id, code),
+    codeExpiresAt: new Date(now.getTime() + CODE_TTL_MS).toISOString(),
+    codeAttempts: 0,
+    codeSentCount: sentCount,
+    codeSentAt: now.toISOString(),
+  } satisfies Registration;
+}
+
+export async function createUnverifiedRegistration(input: RegistrationInput) {
+  const id = crypto.randomUUID();
+  const code = generateEmailCode();
+  const registration = withCode(
+    {
+      id,
+      createdAt: new Date().toISOString(),
+      status: "unverified",
+      firstName: input.firstName,
+      lastName: input.lastName,
+      email: input.email,
+      phone: input.phone,
+      level: input.level,
+      doubles: input.doubles,
+      doublesPartner: input.doublesPartner ?? "",
+      aperitif: input.aperitif,
+      photoConsent: input.photoConsent,
+      club: input.club ?? "",
+      amountChf: computeAmount(input),
+    },
+    code,
+    1,
+  );
+  await store.insertUnverified(registration);
+  return { registration, code };
+}
+
 export async function createRegistration(
   input: RegistrationInput,
   status: RegistrationStatus = "confirmed",
@@ -253,6 +423,59 @@ export async function createRegistration(
     throw new Error("COMPLET");
   }
   return registration;
+}
+
+export async function verifyEmailCode(id: string, rawCode: string) {
+  const code = normalizeEmailCode(rawCode);
+  const registration = await store.find("id", id);
+  if (!registration) return { ok: false as const, error: "missing" as const };
+  if (registration.status === "confirmed" || registration.status === "paid" || registration.status === "demo") {
+    return { ok: true as const, registration };
+  }
+  if (registration.status !== "unverified" || !registration.codeHash) {
+    return { ok: false as const, error: "missing" as const };
+  }
+  if ((registration.codeAttempts ?? 0) >= CODE_MAX_ATTEMPTS) {
+    return { ok: false as const, error: "locked" as const };
+  }
+  if (!registration.codeExpiresAt || Date.now() > new Date(registration.codeExpiresAt).getTime()) {
+    return { ok: false as const, error: "expired" as const };
+  }
+  if (code.length !== 6 || !emailCodeMatches(id, code, registration.codeHash)) {
+    const attempts = (registration.codeAttempts ?? 0) + 1;
+    await store.update(id, { codeAttempts: attempts });
+    return { ok: false as const, error: attempts >= CODE_MAX_ATTEMPTS ? "locked" : "wrong" };
+  }
+  const confirmed = await store.confirmIfRoom(id);
+  if (confirmed === "full") return { ok: false as const, error: "full" as const };
+  if (confirmed === "missing") return { ok: false as const, error: "missing" as const };
+  return { ok: true as const, registration: confirmed };
+}
+
+export async function resendEmailCode(id: string) {
+  const registration = await store.find("id", id);
+  if (!registration || registration.status !== "unverified") {
+    return { ok: false as const, error: "missing" as const };
+  }
+  if ((registration.codeSentCount ?? 0) >= CODE_MAX_SENDS) {
+    return { ok: false as const, error: "max" as const };
+  }
+  if (
+    registration.codeSentAt &&
+    Date.now() - new Date(registration.codeSentAt).getTime() < CODE_RESEND_MS
+  ) {
+    return { ok: false as const, error: "wait" as const };
+  }
+  const code = generateEmailCode();
+  const next = withCode(registration, code, (registration.codeSentCount ?? 0) + 1);
+  await store.update(id, {
+    codeHash: next.codeHash,
+    codeExpiresAt: next.codeExpiresAt,
+    codeAttempts: 0,
+    codeSentCount: next.codeSentCount,
+    codeSentAt: next.codeSentAt,
+  });
+  return { ok: true as const, registration: next, code };
 }
 
 export function updateRegistration(id: string, patch: RegistrationPatch) {
