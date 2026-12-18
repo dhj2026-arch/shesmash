@@ -15,7 +15,7 @@ bun run dev   # or npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) (redirects to `/fr` or `/en` from the browser language).
 
-The form emails a 6-digit code, then records the inscription and shows the amount to bring on the day. Without `SMTP_USER` / `SMTP_PASS`, the code is printed in the server log and shown on the verification page.
+The form emails a 6-digit code, then records the inscription and shows the amount to bring on the day. After the code is accepted, a confirmation email (with a calendar `.ics`) is sent to that same address. Without `SMTP_USER` / `SMTP_PASS`, the code is printed in the server log and shown on the verification page, and confirmation is skipped.
 
 ## Flyer QR codes
 

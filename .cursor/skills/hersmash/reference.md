@@ -7,11 +7,11 @@
 | `/[lang]` | Home: Hero, Schedule, Venue, Project, Partners |
 | `/[lang]/inscription` | Registration |
 | `/[lang]/inscription/verifier` | 6-digit email code |
-| `/[lang]/merci` | Thank-you with amount to bring (cash or TWINT) |
+| `/[lang]/merci` | Thank-you with amount to bring (cash or TWINT). No calendar UI. |
 | `/[lang]/regles` | Animated rules + Remotion video |
 | `/[lang]/admin` | Organiser list, CSV, flyer QR |
 | `POST /api/register` | Save unverified entry, email (or log) a 6-digit code |
-| `POST /api/register/verify` | Confirm code, take a place, send confirmation email, redirect to thank-you |
+| `POST /api/register/verify` | Confirm code, take a place, email confirmation to `registration.email` (once), redirect to thank-you |
 | `POST /api/register/resend` | New code, max 3, 60s apart |
 | `POST /api/webhooks/stripe` | `checkout.session.completed` → paid; `expired` → cancelled |
 | `POST /api/admin/login` | Sets `hersmash_admin` cookie to raw `ADMIN_PASSWORD` |
@@ -28,9 +28,12 @@ Locales: `fr` (default), `en`. Middleware sets `x-hersmash-locale` and `hersmash
 | `lib/i18n.ts` | All FR/EN copy |
 | `lib/types.ts` | `Registration` / `RegistrationInput` |
 | `lib/validate.ts` | POST body parsing |
-| `lib/registrations.ts` | File store + Neon store, capacity, CSV |
+| `lib/registrations.ts` | File store + Neon store, capacity, CSV; `justConfirmed` on first verify |
+| `lib/emailCode.ts` | 6-digit code generate / HMAC / match (Node only) |
+| `lib/mailer.ts` | `sendVerificationEmail`, `sendConfirmationEmail` |
+| `lib/calendar.ts` | `.ics` + Google Calendar URL for the **email**, not the site |
 | `lib/pricing.ts` | CHF totals shown as amount to bring |
-| `lib/stripe.ts` | Checkout session |
+| `lib/stripe.ts` | Checkout session (unused) |
 | `lib/admin.ts` | Cookie check |
 | `lib/rules.ts` | Rules page copy and quiz |
 | `components/RegisterForm.tsx` | Form; `normalizeForm` keeps inputs controlled |
@@ -47,7 +50,7 @@ Locales: `fr` (default), `en`. Middleware sets `x-hersmash-locale` and `hersmash
 | `STRIPE_*` | Unused. Payment is onsite. |
 | `DATABASE_URL` / `POSTGRES_URL` | Neon. Empty → `data/registrations.json` |
 | `ADMIN_PASSWORD` | Admin gate |
-| `SMTP_USER` / `SMTP_PASS` | Gmail app password for the verification code |
+| `SMTP_USER` / `SMTP_PASS` | Gmail app password for the verification **code and confirmation** |
 | `SMTP_FROM` | Optional From header |
 | `EMAIL_CODE_SECRET` | Optional HMAC secret; falls back to `ADMIN_PASSWORD` |
 
@@ -81,7 +84,8 @@ Fonts: Barlow Condensed (display), Outfit (body).
 - Insurance disclaimer on `/inscription`
 - Optional photo-consent checkbox; admin column Photos Oui/Non; CSV `photoConsent`
 - Payment onsite (cash or TWINT); form shows amount to bring; thank-you repeats it
-- Email code required before a place is taken; confirmation email + `.ics` after verify
+- Email code required before a place is taken
+- One confirmation email to the form address after first successful verify (`.ics` + Google link in the mail). **No** add-to-calendar UI on the site.
 - Live site: https://hersmash.vercel.app (Vercel from `main`)
 - Remaining abuse-protection (rate limits, bot trap, admin delete) is **not** implemented
 

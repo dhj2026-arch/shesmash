@@ -26,15 +26,15 @@ This is a **standalone Next.js / Vercel site**. It is not a Databricks, Salesfor
 
 `main` auto-deploys on push. Confirm production after shipping, not only localhost.
 
-## Vercel SMTP (verification emails)
+## Vercel SMTP (codes and confirmation)
 
 Live mail does **not** use `.env.local`. After a push, set these on the env-vars page (Production, and Preview if needed), type Sensitive for the password, then **Redeploy**:
 
-- `SMTP_USER` — Gmail that sends the 6-digit code
+- `SMTP_USER` — Gmail that sends the 6-digit code **and** the confirmation
 - `SMTP_PASS` — Google [app password](https://myaccount.google.com/apppasswords) (16 characters), not the normal Gmail password
 - `SMTP_FROM` — optional, e.g. `HerSmash <hersmash.lausanne@gmail.com>`
 
-Without `SMTP_USER` and `SMTP_PASS` on Vercel, the public verify page shows the code on screen (same as local-without-SMTP).
+Without `SMTP_USER` and `SMTP_PASS` on Vercel, the public verify page shows the code on screen (same as local-without-SMTP) and the confirmation email is skipped.
 
 Local testing used a personal Gmail in gitignored `.env.local`. Planned production sender: `hersmash.lausanne@gmail.com` (new app password on that account, then replace the two vars and redeploy). Do not commit secrets.
 
@@ -45,7 +45,7 @@ Local testing used a personal Gmail in gitignored `.env.local`. Planned producti
 - Copy: `lib/i18n.ts`. Facts (date, prices, venue, capacity): `lib/config.ts`.
 - Registrations: Neon/Postgres when `DATABASE_URL` is set; otherwise `data/registrations.json` (gitignored).
 - Payments: **on the day, cash or TWINT**. After email verification, the entry is `confirmed` (counts toward capacity) and the thank-you page shows the amount to bring. Stripe Checkout is unused.
-- Email: a 6-digit code must be entered before the place is taken (`unverified` does not occupy capacity). After the code is accepted, a confirmation email is sent with an `.ics` calendar attachment and a Google Calendar link. Gmail SMTP via `SMTP_USER` / `SMTP_PASS`. Without SMTP, the code is logged and shown on the verify page for local testing; the confirmation email is skipped.
+- Email: a 6-digit code must be entered before the place is taken (`unverified` does not occupy capacity). After the code is **first** accepted, send **one** confirmation to the **same address as the form**. The confirmation includes event details, amount to bring, an `.ics` attachment, and a Google Calendar link. Calendar is **email-only** — do not add add-to-calendar buttons on `/merci` or elsewhere on the site. Gmail SMTP via `SMTP_USER` / `SMTP_PASS`. Without SMTP, the code is logged and shown on the verify page; confirmation is skipped.
 - Admin: `/fr/admin` or `/en/admin`, cookie auth via `ADMIN_PASSWORD`.
 - Rules video: Remotion project in `video/` (separate `package.json`).
 
@@ -78,6 +78,7 @@ Do not commit `.env.local`, `data/registrations.json`, or secrets.
 - **Insurance**: notice only (not a checkbox). “Insurance is the responsibility of the participants. Registration does not cover insurance.”
 - **Photo consent**: optional checkbox, stored as `photoConsent`. Unchecked = no. Shown in admin and CSV.
 - Do not require photo consent to register unless the user asks.
+- **Confirmation email** (not a website calendar widget): on first successful verify only (`justConfirmed`). Recipient = `registration.email`. If sending fails, the inscription stays confirmed.
 
 ## Open work
 

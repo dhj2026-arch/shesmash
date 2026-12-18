@@ -45,12 +45,20 @@ gh api repos/dhj2026-arch/shesmash/commits/$(git rev-parse HEAD)/status
 
 Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked.
 
-Email codes: local `.env.local` (`SMTP_USER` / `SMTP_PASS`). Production: https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables then Redeploy. Without those vars, the live verify page shows the code on screen and the confirmation email is skipped. Switch later to `hersmash.lausanne@gmail.com` (new app password). See `AGENTS.md`. After a successful code, send a confirmation with an `.ics` invite — do not send it again if the entry was already confirmed.
+## Email
+
+SMTP is shared by the 6-digit code and the confirmation. Local: gitignored `.env.local`. Production: https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables then **Redeploy**. Later switch sender to `hersmash.lausanne@gmail.com` (new app password). See `AGENTS.md`.
+
+- After the code is first accepted, `sendConfirmationEmail` in `lib/mailer.ts` writes to **the address on the registration**. Attach `.ics` from `lib/calendar.ts` and include a Google Calendar link **in that email**.
+- Send only when `verifyEmailCode` returns `justConfirmed: true`. Do not send again if the entry is already confirmed.
+- If SMTP is missing, log the code on the verify page and skip confirmation; the inscription still succeeds.
+- Client components (e.g. `VerifyForm`) must not import `lib/emailCode.ts` (Node `crypto`).
 
 ## Do not
 
 - Use Databricks / Salesforce / FE-vibe skills on this repo
 - Hardcode user-facing FR/EN strings in components
 - Make photo consent required unless asked
+- Add add-to-calendar buttons on `/merci` or any other page (calendar lives in the confirmation email only)
 - Commit secrets, `.env.local`, or `data/registrations.json`
 - Treat `bun.lock` as the Vercel install path
