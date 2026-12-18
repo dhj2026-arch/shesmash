@@ -196,6 +196,28 @@ const fr = {
     amountLabel: "À préparer le jour J",
     payHint: "Paiement à l’accueil, en espèces ou par TWINT.",
     back: "Retour à l’accueil",
+    mail: {
+      subject: "HerSmash — inscription confirmée · 14 mars 2027",
+      hello: "Bonjour {name},",
+      intro: "Votre inscription est confirmée. Nous avons hâte de vous retrouver au Vieux-Moulin.",
+      whenLabel: "Quand",
+      when: "{date}, {start}–{end}",
+      whereLabel: "Où",
+      maps: "Itinéraire",
+      entry: "Votre inscription",
+      amount: "À préparer à l’accueil : {amount} (espèces ou TWINT)",
+      calendar: "Ajoutez HerSmash à votre agenda :",
+      calendarGoogle: "Ouvrir dans Google Agenda",
+      calendarIcs:
+        "Un fichier .ics est joint à cet e-mail — ouvrez-le pour l’ajouter à Apple Agenda, Outlook ou un autre calendrier.",
+      bye: "À dimanche !",
+      signoff: "HerSmash · {org}",
+    },
+  },
+  calendar: {
+    summary: "HerSmash 2027",
+    description:
+      "HerSmash — tournoi de badminton pour les filles et les femmes.\n{date}, {start}–{end}\n{venue}\n{address}, {city}\nPaiement à l’accueil, espèces ou TWINT.\n{url}",
   },
   verify: {
     ribbon: "Vérification",
@@ -452,6 +474,28 @@ const en: typeof fr = {
     amountLabel: "To bring on the day",
     payHint: "Pay at reception, in cash or by TWINT.",
     back: "Back to the homepage",
+    mail: {
+      subject: "HerSmash — registration confirmed · 14 March 2027",
+      hello: "Hello {name},",
+      intro: "Your registration is confirmed. We look forward to seeing you at Vieux-Moulin.",
+      whenLabel: "When",
+      when: "{date}, {start}–{end}",
+      whereLabel: "Where",
+      maps: "Directions",
+      entry: "Your entry",
+      amount: "Bring to reception: {amount} (cash or TWINT)",
+      calendar: "Add HerSmash to your calendar:",
+      calendarGoogle: "Open in Google Calendar",
+      calendarIcs:
+        "An .ics file is attached — open it to add the event to Apple Calendar, Outlook, or another calendar.",
+      bye: "See you on Sunday!",
+      signoff: "HerSmash · {org}",
+    },
+  },
+  calendar: {
+    summary: "HerSmash 2027",
+    description:
+      "HerSmash — badminton tournament for girls and women.\n{date}, {start}–{end}\n{venue}\n{address}, {city}\nPay at reception, cash or TWINT.\n{url}",
   },
   verify: {
     ribbon: "Verification",

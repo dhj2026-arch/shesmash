@@ -430,7 +430,7 @@ export async function verifyEmailCode(id: string, rawCode: string) {
   const registration = await store.find("id", id);
   if (!registration) return { ok: false as const, error: "missing" as const };
   if (registration.status === "confirmed" || registration.status === "paid" || registration.status === "demo") {
-    return { ok: true as const, registration };
+    return { ok: true as const, registration, justConfirmed: false };
   }
   if (registration.status !== "unverified" || !registration.codeHash) {
     return { ok: false as const, error: "missing" as const };
@@ -449,7 +449,7 @@ export async function verifyEmailCode(id: string, rawCode: string) {
   const confirmed = await store.confirmIfRoom(id);
   if (confirmed === "full") return { ok: false as const, error: "full" as const };
   if (confirmed === "missing") return { ok: false as const, error: "missing" as const };
-  return { ok: true as const, registration: confirmed };
+  return { ok: true as const, registration: confirmed, justConfirmed: true };
 }
 
 export async function resendEmailCode(id: string) {

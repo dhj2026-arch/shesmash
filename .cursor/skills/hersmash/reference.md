@@ -11,7 +11,7 @@
 | `/[lang]/regles` | Animated rules + Remotion video |
 | `/[lang]/admin` | Organiser list, CSV, flyer QR |
 | `POST /api/register` | Save unverified entry, email (or log) a 6-digit code |
-| `POST /api/register/verify` | Confirm code, take a place, redirect to thank-you |
+| `POST /api/register/verify` | Confirm code, take a place, send confirmation email, redirect to thank-you |
 | `POST /api/register/resend` | New code, max 3, 60s apart |
 | `POST /api/webhooks/stripe` | `checkout.session.completed` → paid; `expired` → cancelled |
 | `POST /api/admin/login` | Sets `hersmash_admin` cookie to raw `ADMIN_PASSWORD` |
@@ -81,7 +81,7 @@ Fonts: Barlow Condensed (display), Outfit (body).
 - Insurance disclaimer on `/inscription`
 - Optional photo-consent checkbox; admin column Photos Oui/Non; CSV `photoConsent`
 - Payment onsite (cash or TWINT); form shows amount to bring; thank-you repeats it
-- Email code required before a place is taken
+- Email code required before a place is taken; confirmation email + `.ics` after verify
 - Live site: https://hersmash.vercel.app (Vercel from `main`)
 - Remaining abuse-protection (rate limits, bot trap, admin delete) is **not** implemented
 

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getMessages } from "@/lib/i18n";
+import { sendConfirmationEmail } from "@/lib/mailer";
 import { verifyEmailCode } from "@/lib/registrations";
 import { localeFromBody } from "@/lib/validate";
 
@@ -26,6 +27,14 @@ export async function POST(request: Request) {
     };
     const status = result.error === "full" ? 409 : 400;
     return NextResponse.json({ error: map[result.error] }, { status });
+  }
+
+  if (result.justConfirmed) {
+    try {
+      await sendConfirmationEmail(result.registration, lang);
+    } catch (err) {
+      console.error("[HerSmash] confirmation email failed", err);
+    }
   }
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? new URL(request.url).origin;

@@ -45,7 +45,7 @@ Local testing used a personal Gmail in gitignored `.env.local`. Planned producti
 - Copy: `lib/i18n.ts`. Facts (date, prices, venue, capacity): `lib/config.ts`.
 - Registrations: Neon/Postgres when `DATABASE_URL` is set; otherwise `data/registrations.json` (gitignored).
 - Payments: **on the day, cash or TWINT**. After email verification, the entry is `confirmed` (counts toward capacity) and the thank-you page shows the amount to bring. Stripe Checkout is unused.
-- Email: a 6-digit code must be entered before the place is taken (`unverified` does not occupy capacity). Gmail SMTP via `SMTP_USER` / `SMTP_PASS`. Without SMTP, the code is logged and shown on the verify page for local testing.
+- Email: a 6-digit code must be entered before the place is taken (`unverified` does not occupy capacity). After the code is accepted, a confirmation email is sent with an `.ics` calendar attachment and a Google Calendar link. Gmail SMTP via `SMTP_USER` / `SMTP_PASS`. Without SMTP, the code is logged and shown on the verify page for local testing; the confirmation email is skipped.
 - Admin: `/fr/admin` or `/en/admin`, cookie auth via `ADMIN_PASSWORD`.
 - Rules video: Remotion project in `video/` (separate `package.json`).
 

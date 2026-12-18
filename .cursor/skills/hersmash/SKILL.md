@@ -45,7 +45,7 @@ gh api repos/dhj2026-arch/shesmash/commits/$(git rev-parse HEAD)/status
 
 Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked.
 
-Email codes: local `.env.local` (`SMTP_USER` / `SMTP_PASS`). Production: https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables then Redeploy. Without those vars, the live verify page shows the code on screen. Switch later to `hersmash.lausanne@gmail.com` (new app password). See `AGENTS.md`.
+Email codes: local `.env.local` (`SMTP_USER` / `SMTP_PASS`). Production: https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables then Redeploy. Without those vars, the live verify page shows the code on screen and the confirmation email is skipped. Switch later to `hersmash.lausanne@gmail.com` (new app password). See `AGENTS.md`. After a successful code, send a confirmation with an `.ics` invite — do not send it again if the entry was already confirmed.
 
 ## Do not
 
