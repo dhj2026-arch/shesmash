@@ -21,9 +21,22 @@ This is a **standalone Next.js / Vercel site**. It is not a Databricks, Salesfor
 | Register FR | https://hersmash.vercel.app/fr/inscription |
 | Register EN | https://hersmash.vercel.app/en/inscription |
 | GitHub | https://github.com/dhj2026-arch/shesmash |
-| Vercel | https://vercel.com/dhj0427-5491/shesmash |
+| Vercel project | https://vercel.com/dhj0427-5491/shesmash |
+| Vercel env vars | https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables |
 
 `main` auto-deploys on push. Confirm production after shipping, not only localhost.
+
+## Vercel SMTP (verification emails)
+
+Live mail does **not** use `.env.local`. After a push, set these on the env-vars page (Production, and Preview if needed), type Sensitive for the password, then **Redeploy**:
+
+- `SMTP_USER` — Gmail that sends the 6-digit code
+- `SMTP_PASS` — Google [app password](https://myaccount.google.com/apppasswords) (16 characters), not the normal Gmail password
+- `SMTP_FROM` — optional, e.g. `HerSmash <hersmash.lausanne@gmail.com>`
+
+Without `SMTP_USER` and `SMTP_PASS` on Vercel, the public verify page shows the code on screen (same as local-without-SMTP).
+
+Local testing used a personal Gmail in gitignored `.env.local`. Planned production sender: `hersmash.lausanne@gmail.com` (new app password on that account, then replace the two vars and redeploy). Do not commit secrets.
 
 ## Stack
 

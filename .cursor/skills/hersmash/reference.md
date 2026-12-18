@@ -51,6 +51,8 @@ Locales: `fr` (default), `en`. Middleware sets `x-hersmash-locale` and `hersmash
 | `SMTP_FROM` | Optional From header |
 | `EMAIL_CODE_SECRET` | Optional HMAC secret; falls back to `ADMIN_PASSWORD` |
 
+Set production SMTP at https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables (not `.env.local`). Local test Gmail stays in gitignored `.env.local`. Planned live sender: `hersmash.lausanne@gmail.com`.
+
 Still planned: `IP_SALT` for rate limits.
 
 ## Registration record

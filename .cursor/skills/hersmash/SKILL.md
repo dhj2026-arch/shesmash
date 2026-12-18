@@ -43,7 +43,9 @@ gh api repos/dhj2026-arch/shesmash/commits/$(git rev-parse HEAD)/status
 # then open https://hersmash.vercel.app/fr/inscription and /en/inscription
 ```
 
-Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked. Email verification uses Gmail `SMTP_USER` / `SMTP_PASS`; locally the code is shown on the verify page.
+Vercel builds with **npm**. Payment is onsite (cash or TWINT); do not wire Stripe unless asked.
+
+Email codes: local `.env.local` (`SMTP_USER` / `SMTP_PASS`). Production: https://vercel.com/dhj0427-5491/shesmash/settings/environment-variables then Redeploy. Without those vars, the live verify page shows the code on screen. Switch later to `hersmash.lausanne@gmail.com` (new app password). See `AGENTS.md`.
 
 ## Do not
 
