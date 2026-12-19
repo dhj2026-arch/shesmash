@@ -9,9 +9,15 @@ export function computeAmount(input: Pick<RegistrationInput, "doubles" | "aperit
   return amount;
 }
 
-export function lineItems(input: Pick<RegistrationInput, "doubles" | "aperitif">, lang: Locale = "fr") {
+export function lineItems(
+  input: Pick<RegistrationInput, "doubles" | "training" | "aperitif">,
+  lang: Locale = "fr",
+) {
   const t = getMessages(lang).schedule;
   const items: { id: string; label: string; amount: number }[] = [];
+  if (input.training) {
+    items.push({ id: "training", label: t.training, amount: 0 });
+  }
   if (input.doubles) {
     items.push({ id: "doubles", label: t.doubles, amount: tournament.prices.doubles });
   }

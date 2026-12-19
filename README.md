@@ -2,7 +2,7 @@
 
 Website for the HerSmash girls’ and women’s badminton day — **Sunday 14 March 2027**, Salle Omnisports du Vieux-Moulin, Lausanne.
 
-The public site is bilingual (**French** `/fr`, **English** `/en`). Registrations: doubles only (CHF 8.– per player) in three levels (beginner, intermediate, advanced), and the apéro (CHF 10.–), which can also be booked on its own. Payment is **on the day**, in cash or by TWINT — the form only records the entry and shows how much to bring.
+The public site is bilingual (**French** `/fr`, **English** `/en`). Registrations: doubles only (CHF 10.– per player) in three levels (beginner, intermediate, advanced), free training, and the apéro (CHF 10.–). Training and the apéro can also be booked on their own. Payment is **on the day**, in cash or by TWINT — the form only records the entry and shows how much to bring.
 
 ## Run locally
 
@@ -46,7 +46,7 @@ npm run poster:fr && npm run poster:en
 
 ## Payment
 
-No online payment. Participants pay at reception on 14 March 2027, **cash or TWINT**. Registration stores the entry (`status: confirmed`) and shows the total to bring (doubles CHF 8.–, apéro CHF 10.–). Stripe files remain in the repo unused.
+No online payment. Participants pay at reception on 14 March 2027, **cash or TWINT**. Registration stores the entry (`status: confirmed`) and shows the total to bring (doubles CHF 10.–, apéro CHF 10.–, training free). Stripe files remain in the repo unused.
 
 ## Admin
 

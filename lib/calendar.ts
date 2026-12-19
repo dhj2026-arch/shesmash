@@ -60,6 +60,7 @@ export function entryLines(registration: Registration, lang: Locale) {
       lines.push(interpolate(t.admin.with, { name: registration.doublesPartner }));
     }
   }
+  if (registration.training) lines.push(t.schedule.training);
   if (registration.aperitif) lines.push(t.schedule.aperitif);
   return lines;
 }

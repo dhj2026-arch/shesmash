@@ -46,32 +46,37 @@ const fr = {
     kicker: "La journée",
     title: "Un dimanche, plusieurs formats",
     intro:
-      "Programme indicatif — les horaires précis des tableaux seront précisés selon les inscriptions. L’idée : s’entraîner le matin, jouer, monter sur le podium, puis trinquer.",
+      "Programme indicatif. Les horaires des tableaux seront communiqués après la clôture des inscriptions.",
     items: [
       {
         title: "Accueil",
-        detail: "Ouverture de la salle, retrait des dossards, paiement (espèces ou TWINT) et café.",
+        detail: "Ouverture de la salle, remise des dossards, paiement sur place (espèces ou TWINT) et café.",
       },
       {
         title: "Entraînements",
         detail:
-          "Deux heures de sessions collectives, tous niveaux — l’occasion de se mettre en jambes et de se rencontrer.",
+          "Séance destinée principalement aux débutantes. Les joueuses des autres niveaux sont également les bienvenues.",
       },
       {
-        title: "Tournoi",
+        title: "Matchs",
         detail:
-          "En double uniquement, en trois catégories : débutantes, intermédiaires et avancées. Les tableaux seront publiés selon les inscriptions.",
+          "Tournoi en double, en trois catégories : débutantes, intermédiaires et avancées. Les tableaux seront publiés selon les inscriptions.",
       },
       {
-        title: "Podium",
-        detail: "Remise des prix, Polaroids et un peu de fierté collective.",
+        title: "Pause déjeuner et présentations",
+        detail: "Pause de midi, suivie des présentations.",
+      },
+      {
+        title: "Matchs et podium",
+        detail: "Reprise des matchs, puis cérémonie du podium et remise des prix.",
       },
       {
         title: "Apéro",
-        detail: "Le moment convivial de la journée — inscription séparée (CHF 10.–).",
+        detail: "Réception de clôture. Inscription séparée (CHF 10.–).",
       },
     ],
     doubles: "Double",
+    training: "Entraînement",
     aperitif: "Apéro",
     doublesNote: "Vous pouvez indiquer une partenaire, ou on vous en trouve une.",
     aperitifNote: "Optionnel. Ouvert aussi aux accompagnantes.",
@@ -147,9 +152,9 @@ const fr = {
     title: "Rejoindre HerSmash",
     intro:
       "{date}, {start}–{end}, {venue}. Les inscriptions ferment le jour du tournoi, à l’ouverture de la salle. Paiement sur place, en espèces ou par TWINT.",
-    insuranceTitle: "Assurance",
+    insuranceTitle: "Avis",
     insurance:
-      "L’assurance est à la charge des participantes. L’inscription ne couvre pas l’assurance.",
+      "L’inscription ne comprend pas de couverture d’assurance. Celle-ci relève de la responsabilité de chaque participante.",
     closedTitle: "Inscriptions fermées",
     closedBody: "Rendez-vous le {date} au Vieux-Moulin.",
     fullTitle: "Complet",
@@ -163,6 +168,9 @@ const fr = {
     events: "Épreuves",
     eventsHelp: "Le tournoi se joue uniquement en double.",
     doublesLabel: "Je joue en double",
+    trainingLabel: "Je participe à l’entraînement",
+    trainingHelp: "08h15 – 09h15. Gratuit.",
+    free: "Gratuit",
     level: "Niveau",
     levelHelp: "Choisissez le niveau qui vous correspond, votre partenaire devrait être du même niveau.",
     levels: {
@@ -176,7 +184,7 @@ const fr = {
     partner: "Partenaire de double (si déjà connue)",
     partnerPlaceholder: "Prénom Nom — ou laissez vide",
     aperitifLabel: "Je m’inscris à l’apéro",
-    aperitifHelp: "16h15 – 17h00, après le podium.",
+    aperitifHelp: "16h00 – 17h30, après le podium.",
     photoConsentLabel: "J’accepte d’être photographiée",
     photoConsentHelp:
       "Les photos du tournoi pourront être utilisées sur les réseaux sociaux de HerSmash.",
@@ -282,7 +290,7 @@ const fr = {
     email: "Adresse e-mail invalide.",
     phone: "Numéro de téléphone invalide.",
     level: "Choisissez votre niveau.",
-    events: "Choisissez le double et/ou l’apéro.",
+    events: "Choisissez l’entraînement, le double et/ou l’apéro.",
     closed: "Les inscriptions sont fermées.",
     full: "Le tournoi est complet.",
     payment: "Impossible de créer la session de paiement.",
@@ -330,31 +338,36 @@ const en: typeof fr = {
     kicker: "The day",
     title: "One Sunday, several formats",
     intro:
-      "Indicative timetable — exact draws will follow once entries are in. The idea: train in the morning, compete, stand on the podium, then raise a glass.",
+      "Indicative timetable. Draw times will be confirmed after registration closes.",
     items: [
       {
         title: "Welcome",
-        detail: "Doors open, pick up your number, pay (cash or TWINT), coffee.",
+        detail: "The hall opens. Collect your number, pay on site (cash or TWINT), and coffee is served.",
       },
       {
         title: "Training",
-        detail: "Two hours of group sessions, all levels — warm up and meet each other.",
+        detail: "The session is intended mainly for beginners. Players of other levels are also welcome.",
       },
       {
-        title: "Tournament",
+        title: "Matches",
         detail:
-          "Doubles only, in three categories: beginner, intermediate and advanced. Draws will be published based on entries.",
+          "Doubles tournament in three categories: beginner, intermediate and advanced. Draws will be published according to entries.",
       },
       {
-        title: "Podium",
-        detail: "Prizes, Polaroids, and a little collective pride.",
+        title: "Lunch break and presentations",
+        detail: "Lunch break, followed by the presentations.",
+      },
+      {
+        title: "Matches and podium",
+        detail: "Matches resume, followed by the podium ceremony and prize-giving.",
       },
       {
         title: "Apéro",
-        detail: "The social close of the day — separate sign-up (CHF 10.–).",
+        detail: "Closing reception. Separate registration (CHF 10.–).",
       },
     ],
     doubles: "Doubles",
+    training: "Training",
     aperitif: "Apéro",
     doublesNote: "Name a partner if you have one, or we will find you one.",
     aperitifNote: "Optional. Open to companions as well.",
@@ -429,9 +442,9 @@ const en: typeof fr = {
     title: "Join HerSmash",
     intro:
       "{date}, {start}–{end}, {venue}. Registration closes on tournament day, when the hall opens. Pay on the day, in cash or by TWINT.",
-    insuranceTitle: "Insurance",
+    insuranceTitle: "Notice",
     insurance:
-      "Insurance is the responsibility of the participants. Registration does not cover insurance.",
+      "Registration does not include insurance cover. Participants are responsible for their own insurance.",
     closedTitle: "Registration closed",
     closedBody: "See you on {date} at Vieux-Moulin.",
     fullTitle: "Sold out",
@@ -445,6 +458,9 @@ const en: typeof fr = {
     events: "Events",
     eventsHelp: "The tournament is doubles only.",
     doublesLabel: "I’m playing doubles",
+    trainingLabel: "I’ll participate in the training",
+    trainingHelp: "08h15 – 09h15. Free.",
+    free: "Free",
     level: "Level",
     levelHelp: "Pick the level that fits you; your partner should be at the same level.",
     levels: {
@@ -455,7 +471,7 @@ const en: typeof fr = {
     partner: "Doubles partner (if you already have one)",
     partnerPlaceholder: "First and last name — or leave blank",
     aperitifLabel: "I’ll join the apéro",
-    aperitifHelp: "16:15 – 17:00, after the podium.",
+    aperitifHelp: "16h00 – 17h30, after the podium.",
     photoConsentLabel: "I agree to be photographed",
     photoConsentHelp: "Photos from the tournament may be used on HerSmash social media.",
     summary: "Your entry",
@@ -560,7 +576,7 @@ const en: typeof fr = {
     email: "Invalid email address.",
     phone: "Invalid phone number.",
     level: "Please choose your level.",
-    events: "Choose doubles and/or the apéro.",
+    events: "Choose training, doubles and/or the apéro.",
     closed: "Registration is closed.",
     full: "The tournament is full.",
     payment: "Could not create the payment session.",

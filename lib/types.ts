@@ -16,10 +16,11 @@ export type Registration = {
   lastName: string;
   email: string;
   phone: string;
-  // Empty for apéro-only registrations.
+  // Empty when the entry is not for doubles.
   level: LevelId | "";
   doubles: boolean;
   doublesPartner: string;
+  training: boolean;
   aperitif: boolean;
   photoConsent: boolean;
   club: string;
@@ -41,6 +42,7 @@ export type RegistrationInput = {
   level: LevelId | "";
   doubles: boolean;
   doublesPartner?: string;
+  training: boolean;
   aperitif: boolean;
   photoConsent: boolean;
   club?: string;

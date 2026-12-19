@@ -6,7 +6,7 @@ Read this before changing the site. Project skill: `.cursor/skills/hersmash/SKIL
 
 Public bilingual website for **HerSmash**, a girls’ and women’s badminton day in Lausanne.
 
-- Date: Sunday 14 March 2027, 08h00–17h00
+- Date: Sunday 14 March 2027, 08h00–17h30
 - Venue: Salle Omnisports du Vieux-Moulin
 - Organiser: Badminton Lausanne Association
 - Folder name: `SheSmash`. Public name: **HerSmash**. GitHub repo: `shesmash`.
@@ -73,9 +73,9 @@ Do not commit `.env.local`, `data/registrations.json`, or secrets.
 
 ## Product rules (current)
 
-- Tournament is **doubles only**, three levels: beginner / intermediate / advanced. Apéro (CHF 10.–) is optional and can be booked alone. Doubles is CHF 8.–.
+- Tournament is **doubles only**, three levels: beginner / intermediate / advanced. Training is free and optional, and can be booked alone. Apéro (CHF 10.–) is optional and can be booked alone. Doubles is CHF 10.–.
 - Capacity 500. Registration closes 14 March 2027 at 08:00 Europe/Zurich.
-- **Insurance**: notice only (not a checkbox). “Insurance is the responsibility of the participants. Registration does not cover insurance.”
+- **Insurance**: notice only (not a checkbox). “Notice: Registration does not include insurance cover. Participants are responsible for their own insurance.”
 - **Photo consent**: optional checkbox, stored as `photoConsent`. Unchecked = no. Shown in admin and CSV.
 - Do not require photo consent to register unless the user asks.
 - **Confirmation email** (not a website calendar widget): on first successful verify only (`justConfirmed`). Recipient = `registration.email`. If sending fails, the inscription stays confirmed.

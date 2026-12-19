@@ -60,7 +60,7 @@ Still planned: `IP_SALT` for rate limits.
 
 ## Registration record
 
-`id`, `createdAt`, `status` (`unverified` until the email code is entered, then `confirmed`; legacy `pending` \| `paid` \| `cancelled` \| `demo`), identity fields, `level` (empty if apéro-only), `doubles`, `doublesPartner`, `aperitif`, `photoConsent`, `club`, `amountChf`, hashed email code fields. `confirmed`, `paid` and `demo` occupy a place. `unverified` does not.
+`id`, `createdAt`, `status` (`unverified` until the email code is entered, then `confirmed`; legacy `pending` \| `paid` \| `cancelled` \| `demo`), identity fields, `level` (empty if not playing doubles), `doubles`, `doublesPartner`, `training`, `aperitif`, `photoConsent`, `club`, `amountChf`, hashed email code fields. `confirmed`, `paid` and `demo` occupy a place. `unverified` does not.
 
 Pending rows hold a place for 1 hour (`PENDING_TTL_MS`). Paid and demo always count.
 
@@ -80,7 +80,7 @@ Fonts: Barlow Condensed (display), Outfit (body).
 
 ## Current shipped behaviour (Dec 2026)
 
-- Doubles-only, three levels, optional apéro
+- Doubles-only, three levels, optional free training, optional apéro
 - Insurance disclaimer on `/inscription`
 - Optional photo-consent checkbox; admin column Photos Oui/Non; CSV `photoConsent`
 - Payment onsite (cash or TWINT); form shows amount to bring; thank-you repeats it

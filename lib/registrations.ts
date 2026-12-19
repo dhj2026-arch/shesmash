@@ -74,6 +74,7 @@ async function readRows(): Promise<Registration[]> {
     return (parsed.registrations as Registration[]).map((r) => ({
       ...r,
       level: r.level ?? "",
+      training: Boolean(r.training),
       photoConsent: Boolean(r.photoConsent),
     }));
   } catch {
@@ -172,6 +173,7 @@ function fromRow(r: Record<string, unknown>): Registration {
     level: String(r.level ?? "") as Registration["level"],
     doubles: Boolean(r.doubles),
     doublesPartner: String(r.doubles_partner ?? ""),
+    training: Boolean(r.training),
     aperitif: Boolean(r.aperitif),
     photoConsent: Boolean(r.photo_consent),
     club: String(r.club ?? ""),
@@ -203,6 +205,7 @@ export function postgresStore(sql: Sql): Store {
         level text not null default '',
         doubles boolean not null,
         doubles_partner text not null default '',
+        training boolean not null default false,
         aperitif boolean not null,
         photo_consent boolean not null default false,
         club text not null default '',
@@ -218,6 +221,7 @@ export function postgresStore(sql: Sql): Store {
     `;
     await sql`alter table registrations add column if not exists level text not null default ''`;
     await sql`alter table registrations add column if not exists photo_consent boolean not null default false`;
+    await sql`alter table registrations add column if not exists training boolean not null default false`;
     await sql`alter table registrations add column if not exists code_hash text`;
     await sql`alter table registrations add column if not exists code_expires_at timestamptz`;
     await sql`alter table registrations add column if not exists code_attempts integer not null default 0`;
@@ -251,12 +255,12 @@ export function postgresStore(sql: Sql): Store {
       const rows = await sql`
         insert into registrations (
           id, created_at, status, first_name, last_name, email, phone, level,
-          doubles, doubles_partner, aperitif, photo_consent, club, amount_chf
+          doubles, doubles_partner, training, aperitif, photo_consent, club, amount_chf
         )
         select
           ${r.id}, ${r.createdAt}::timestamptz, ${r.status}, ${r.firstName}, ${r.lastName},
           ${r.email}, ${r.phone}, ${r.level}, ${r.doubles}, ${r.doublesPartner},
-          ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf}
+          ${r.training}, ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf}
         where (
           select count(*) from registrations
           where status in ('paid', 'demo', 'confirmed')
@@ -278,13 +282,13 @@ export function postgresStore(sql: Sql): Store {
       await sql`
         insert into registrations (
           id, created_at, status, first_name, last_name, email, phone, level,
-          doubles, doubles_partner, aperitif, photo_consent, club, amount_chf,
+          doubles, doubles_partner, training, aperitif, photo_consent, club, amount_chf,
           code_hash, code_expires_at, code_attempts, code_sent_count, code_sent_at
         )
         values (
           ${r.id}, ${r.createdAt}::timestamptz, ${r.status}, ${r.firstName}, ${r.lastName},
           ${r.email}, ${r.phone}, ${r.level}, ${r.doubles}, ${r.doublesPartner},
-          ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf},
+          ${r.training}, ${r.aperitif}, ${r.photoConsent}, ${r.club}, ${r.amountChf},
           ${r.codeHash ?? null}, ${r.codeExpiresAt ?? null}::timestamptz,
           ${r.codeAttempts ?? 0}, ${r.codeSentCount ?? 0}, ${r.codeSentAt ?? null}::timestamptz
         )
@@ -387,6 +391,7 @@ export async function createUnverifiedRegistration(input: RegistrationInput) {
       level: input.level,
       doubles: input.doubles,
       doublesPartner: input.doublesPartner ?? "",
+      training: input.training,
       aperitif: input.aperitif,
       photoConsent: input.photoConsent,
       club: input.club ?? "",
@@ -414,6 +419,7 @@ export async function createRegistration(
     level: input.level,
     doubles: input.doubles,
     doublesPartner: input.doublesPartner ?? "",
+    training: input.training,
     aperitif: input.aperitif,
     photoConsent: input.photoConsent,
     club: input.club ?? "",
@@ -502,6 +508,7 @@ export function toCsv(rows: Registration[]) {
     "level",
     "doubles",
     "doublesPartner",
+    "training",
     "aperitif",
     "photoConsent",
     "club",

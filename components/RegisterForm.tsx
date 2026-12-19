@@ -18,6 +18,7 @@ type FormState = {
   level: LevelId | "";
   doubles: boolean;
   doublesPartner: string;
+  training: boolean;
   aperitif: boolean;
   photoConsent: boolean;
   club: string;
@@ -31,6 +32,7 @@ const empty: FormState = {
   level: "",
   doubles: true,
   doublesPartner: "",
+  training: false,
   aperitif: false,
   photoConsent: false,
   club: "",
@@ -45,6 +47,7 @@ function normalizeForm(form: Partial<FormState> = {}): FormState {
     level: form.level ?? "",
     doubles: form.doubles ?? true,
     doublesPartner: form.doublesPartner ?? "",
+    training: form.training ?? false,
     aperitif: form.aperitif ?? false,
     photoConsent: form.photoConsent ?? false,
     club: form.club ?? "",
@@ -66,8 +69,9 @@ export function RegisterForm({ lang, remaining }: Props) {
   );
   const items = useMemo(
     () => lineItems(form, lang),
-    [form.doubles, form.aperitif, lang],
+    [form.doubles, form.training, form.aperitif, lang],
   );
+  const canSubmit = form.doubles || form.training || form.aperitif;
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setDraft((f) => normalizeForm({ ...f, [key]: value }));
@@ -162,6 +166,20 @@ export function RegisterForm({ lang, remaining }: Props) {
             placeholder="Badminton Lausanne Association"
           />
         </Field>
+
+        <label className="flex cursor-pointer items-start gap-3 rounded-3xl border border-wine/10 bg-white p-5">
+          <input
+            type="checkbox"
+            checked={Boolean(form.training)}
+            onChange={(e) => update("training", e.target.checked)}
+            className="mt-1"
+          />
+          <span>
+            <strong className="text-wine">{r.trainingLabel}</strong>
+            <span className="text-muted"> — {r.free}</span>
+            <p className="mt-1 text-sm text-muted">{r.trainingHelp}</p>
+          </span>
+        </label>
 
         <fieldset className="rounded-3xl border border-wine/10 bg-white p-5">
           <legend className="section-kicker px-1">{r.events}</legend>
@@ -262,7 +280,7 @@ export function RegisterForm({ lang, remaining }: Props) {
             items.map((item) => (
               <li key={item.id} className="flex justify-between">
                 <span>{item.label}</span>
-                <span>{formatChf(item.amount)}</span>
+                <span>{item.amount === 0 ? r.free : formatChf(item.amount)}</span>
               </li>
             ))
           )}
@@ -276,7 +294,7 @@ export function RegisterForm({ lang, remaining }: Props) {
         {error ? <p className="mt-4 rounded-2xl bg-pink/15 px-3 py-2 text-sm text-white">{error}</p> : null}
         <button
           type="submit"
-          disabled={loading || amount <= 0}
+          disabled={loading || !canSubmit}
           className="mt-6 w-full rounded-full bg-pink py-3 text-sm font-semibold text-wine disabled:opacity-50"
         >
           {loading ? r.saving : r.submit}

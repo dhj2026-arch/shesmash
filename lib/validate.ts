@@ -26,6 +26,7 @@ export function validateRegistration(
   const email = String(b.email ?? "").trim().toLowerCase();
   const phone = String(b.phone ?? "").trim();
   const doubles = Boolean(b.doubles);
+  const training = Boolean(b.training);
   const aperitif = Boolean(b.aperitif);
   const photoConsent = Boolean(b.photoConsent);
   const level = doubles ? (String(b.level ?? "") as LevelId) : "";
@@ -36,7 +37,7 @@ export function validateRegistration(
   if (lastName.length < 2) return { ok: false, error: errors.lastName };
   if (!EMAIL.test(email)) return { ok: false, error: errors.email };
   if (phone.replace(/\s/g, "").length < 8) return { ok: false, error: errors.phone };
-  if (!doubles && !aperitif) return { ok: false, error: errors.events };
+  if (!doubles && !training && !aperitif) return { ok: false, error: errors.events };
   if (doubles && !LEVEL_IDS.has(level)) return { ok: false, error: errors.level };
 
   return {
@@ -49,6 +50,7 @@ export function validateRegistration(
       level,
       doubles,
       doublesPartner,
+      training,
       aperitif,
       photoConsent,
       club,
