@@ -255,7 +255,7 @@ const fr = {
     list: "Inscriptions",
     stats: "{taken} / {capacity} places · {remaining} restantes",
     export: "Exporter CSV",
-    cols: ["Nom", "Contact", "Niveau", "Épreuves", "Photos", "Montant", "Statut"],
+    cols: ["Nom", "Contact", "Niveau", "Épreuves", "Entraînement", "Photos", "Montant", "Statut"],
     photoYes: "Oui",
     photoNo: "Non",
     statusLabel: {
@@ -541,7 +541,7 @@ const en: typeof fr = {
     list: "Entries",
     stats: "{taken} / {capacity} places · {remaining} left",
     export: "Export CSV",
-    cols: ["Name", "Contact", "Level", "Events", "Photos", "Amount", "Status"],
+    cols: ["Name", "Contact", "Level", "Events", "Training", "Photos", "Amount", "Status"],
     photoYes: "Yes",
     photoNo: "No",
     statusLabel: {

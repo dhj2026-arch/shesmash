@@ -146,11 +146,7 @@ export function AdminClient({
                 </td>
                 <td className="px-4 py-3">{row.level ? t.register.levels[row.level].label : "—"}</td>
                 <td className="px-4 py-3">
-                  {[
-                    row.training && t.schedule.training,
-                    row.doubles && t.schedule.doubles,
-                    row.aperitif && t.schedule.aperitif,
-                  ]
+                  {[row.doubles && t.schedule.doubles, row.aperitif && t.schedule.aperitif]
                     .filter(Boolean)
                     .join(" · ")}
                   {row.doublesPartner ? (
@@ -159,6 +155,7 @@ export function AdminClient({
                     </p>
                   ) : null}
                 </td>
+                <td className="px-4 py-3">{row.training ? a.photoYes : a.photoNo}</td>
                 <td className="px-4 py-3">{row.photoConsent ? a.photoYes : a.photoNo}</td>
                 <td className="px-4 py-3">{formatChf(row.amountChf)}</td>
                 <td className="px-4 py-3">{a.statusLabel[row.status] ?? row.status}</td>

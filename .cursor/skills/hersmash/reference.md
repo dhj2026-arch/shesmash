@@ -82,6 +82,7 @@ Fonts: Barlow Condensed (display), Outfit (body).
 
 - Doubles-only, three levels, optional free training, optional apéro
 - Insurance disclaimer on `/inscription`
+- Optional free training checkbox; admin column Entraînement Oui/Non; CSV `training`
 - Optional photo-consent checkbox; admin column Photos Oui/Non; CSV `photoConsent`
 - Payment onsite (cash or TWINT); form shows amount to bring; thank-you repeats it
 - Email code required before a place is taken
